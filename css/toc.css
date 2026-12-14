@@ -1,0 +1,53 @@
+/* Page table of contents (v0.2.2): civ pages (js/toc.js builds it from the rendered page) and archive reading
+   pages (static list from tools/build_archive.py, enhanced by js/toc.js). Style C holographic, civ accent.
+   >= 64em: sticky left column with its own scroll. Below: a "Contents" disclosure bar (details/summary).
+   Without JS the static list is simply shown (details is open in the HTML). */
+.toc-layout { --toc-w: 15.5rem; }
+.toc { --toc-accent: var(--accent-text, var(--accent, #D4A64A)); --toc-pale: var(--accent-highlight, #F1DFAF); font-size: .95rem; }
+.toc-details { border: 1px solid color-mix(in srgb, var(--accent, #D4A64A) 45%, transparent); border-radius: 14px;
+  background: repeating-linear-gradient(0deg, color-mix(in srgb, var(--toc-pale) 3%, transparent) 0 1px, transparent 1px 3px),
+              linear-gradient(165deg, color-mix(in srgb, var(--surface, #0B1A3A) 82%, transparent), rgba(5,7,13,.9));
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--toc-pale) 14%, transparent), 0 0 18px color-mix(in srgb, var(--glow, var(--accent, #D4A64A)) 14%, transparent); }
+.toc-summary { display: flex; align-items: center; justify-content: space-between; gap: .5rem; min-height: 44px; padding: 0 1rem; cursor: pointer;
+  font: 600 .78rem var(--font-data, var(--font-mono, monospace)); letter-spacing: .18em; text-transform: uppercase; color: var(--toc-accent); list-style: none; }
+.toc-summary::-webkit-details-marker { display: none; }
+.toc-summary::after { content: "\25BE"; font-size: 1rem; transition: transform .2s; }
+.toc-details[open] > .toc-summary::after { transform: rotate(180deg); }
+.toc-list, .toc-sub { list-style: none; margin: 0; padding: 0; }
+.toc-list { padding: 0 .5rem .6rem; }
+.toc-sub { margin: 0 0 .25rem .9rem; border-left: 1px solid color-mix(in srgb, var(--accent, #D4A64A) 30%, transparent); }
+.toc a { position: relative; display: flex; align-items: center; gap: .4rem; min-height: 44px; padding: .2rem .6rem .2rem .85rem; border-radius: 8px;
+  color: var(--color-text, #EDE6D6); text-decoration: none; line-height: 1.25; }
+.toc-sub a { font-size: .88rem; color: var(--color-text-muted, #C9C2B2); }
+.toc a:hover { background: color-mix(in srgb, var(--accent, #D4A64A) 12%, transparent); color: var(--toc-pale); }
+.toc a:focus-visible { outline: 2px solid var(--toc-pale); outline-offset: 1px; }
+/* current section: accent bar + bold + filled marker (not colour alone) */
+.toc a[aria-current="true"] { font-weight: 700; color: var(--toc-pale); background: color-mix(in srgb, var(--accent, #D4A64A) 16%, transparent); }
+.toc a[aria-current="true"]::before { content: ""; position: absolute; left: 0; top: 22%; bottom: 22%; width: 3px; border-radius: 3px;
+  background: var(--toc-accent); box-shadow: 0 0 8px var(--toc-accent); }
+.toc li.is-current-parent > a { color: var(--toc-pale); }
+.toc a:has(.toc-tag) { flex-wrap: wrap; row-gap: .15rem; padding-block: .45rem; }
+.toc-tag { flex: none; margin-left: 0; padding: 0 .4rem; border: 1px dashed currentColor; border-radius: 999px;
+  font: 600 .62rem var(--font-data, var(--font-mono, monospace)); letter-spacing: .08em; text-transform: uppercase; color: var(--toc-accent); }
+.toc-ext { font-size: .85em; opacity: .85; }
+.toc-anchor { display: block; position: relative; height: 0; overflow: hidden; }
+/* targets are not hidden under the sticky mobile bar */
+.toc-layout :is(h2, h3, section, .civ-story, .toc-anchor)[id], .toc-layout .toc-anchor { scroll-margin-top: 4.5rem; }
+
+@media (max-width: 63.99em) {
+  .toc { position: sticky; top: 0; z-index: 20; margin: 0 -1rem 1rem; padding: .3rem 1rem; background: rgba(5,7,13,.97); }
+  .toc-details { background: rgba(5,7,13,1); }
+  .toc-details[open] .toc-list { max-height: min(70vh, 34rem); overflow: auto; overscroll-behavior: contain; }
+}
+@media (min-width: 64em) {
+  .toc-layout { display: grid; grid-template-columns: var(--toc-w) minmax(0, 1fr); gap: 2.25rem; align-items: start;
+    max-width: calc(var(--container-max, 72rem) + var(--toc-w) + 2.25rem); }
+  .toc { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .toc-summary { cursor: default; }
+  .toc a { min-height: 2.2rem; }   /* pointer-sized on desktop; 44px targets below 64em */
+  .toc-summary::after { display: none; }
+  .toc-layout :is(h2, h3, section, .civ-story, .toc-anchor)[id], .toc-layout .toc-anchor { scroll-margin-top: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) { .toc-summary::after { transition: none; } }
+@media print { .toc { display: none !important; } .toc-layout { display: block; max-width: none; } }
+.toc a { overflow-wrap: anywhere; word-break: break-word; }   /* a long unbroken title (e.g. a dotted file name) wraps inside the contents list instead of running off-screen */

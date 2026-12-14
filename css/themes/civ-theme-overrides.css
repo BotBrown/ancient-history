@@ -1,0 +1,15 @@
+/* Site-side overrides to the moodboard civ themes (v0.2.1).
+   tokens-style-c.css is the designers' file and is copied verbatim; accessibility fixes live HERE.
+   --accent-text is the accent used for small text (kickers, dates, tick labels, CTA fill).
+   Where a theme's --accent is under 4.5:1 against its --surface or the night background, it is
+   mixed toward that theme's own --accent-highlight just far enough to reach >= 4.8:1.
+   Contrast (accent vs surface / vs night #05070D), measured by tools/check_contrast.py:
+     rome   #B3202E  2.8 / 3.0  -> 55% accent  = 5.1:1
+     minoan #2F7FD0  4.2 / 4.9  -> 85% accent  = 5.0:1
+     moors  #1F8F8A  4.3 / 5.1  -> 90% accent  = 4.9:1
+     indus  #C8663A  4.5 / 5.2  -> 90% accent  = 4.9:1 (borderline; nudged for headroom)
+   Strokes, rings and glows keep the pure --accent. */
+[data-civ="rome"]   { --accent-text: color-mix(in srgb, var(--accent) 55%, var(--accent-highlight)); }
+[data-civ="minoan"] { --accent-text: color-mix(in srgb, var(--accent) 85%, var(--accent-highlight)); }
+[data-civ="moors"]  { --accent-text: color-mix(in srgb, var(--accent) 90%, var(--accent-highlight)); }
+[data-civ="indus"]  { --accent-text: color-mix(in srgb, var(--accent) 90%, var(--accent-highlight)); }

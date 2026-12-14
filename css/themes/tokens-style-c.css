@@ -1,0 +1,70 @@
+/* Style C "Archive Observatory" design tokens. Single source of truth; edit here to restyle. */
+:root {
+  --color-night: #05070D;
+  --color-lapis: #0B1A3A;
+  --color-gold: #D4A64A;
+  --color-gold-pale: #F1DFAF;
+  --color-slate: #6F8FA6;
+
+  --bg: var(--color-night);
+  --surface: var(--color-lapis);
+  --accent: var(--color-gold);
+  --accent-highlight: var(--color-gold-pale);
+  --muted: var(--color-slate);
+  --text: var(--color-gold-pale);
+
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "EB Garamond", Georgia, serif;
+  --font-data: "IBM Plex Mono", ui-monospace, monospace;
+
+  --timeline-line: 1px;
+  --span-band-width: 14px;
+  --medallion-size: 28px;
+  --earth-rotate-duration: 1.2s;
+  --earth-rotate-ease: cubic-bezier(.65,0,.35,1);
+}
+
+/* Per-civilization themes: set data-civ="egypt" etc. on <body> or the timeline root when a span is selected.
+   Transition the variables (~0.8s) for a smooth shift. Night base stays; accent/surface/glow shift. */
+:root { transition: none; }
+body, .timeline-root { transition: background-color .8s ease, color .8s ease; }
+[data-civ="sumer"]  { --accent:#3FA7A0; --accent-highlight:#BDEBE4; --surface:#0A2326; --glow:#3FA7A0; } /* lapis & river teal */
+[data-civ="indus"]  { --accent:#C8663A; --accent-highlight:#F2C7A8; --surface:#2A1410; --glow:#C8663A; } /* terracotta & carnelian */
+[data-civ="egypt"]  { --accent:#E0B040; --accent-highlight:#FFE9A6; --surface:#241A08; --glow:#E0B040; } /* sun gold & Nile */
+[data-civ="minoan"] { --accent:#2F7FD0; --accent-highlight:#F2E3C8; --surface:#0A1A33; --glow:#E2574C; } /* Aegean blue & fresco red */
+[data-civ="shang"]  { --accent:#6FA886; --accent-highlight:#CDE8D6; --surface:#0C211A; --glow:#6FA886; } /* bronze-jade green */
+[data-civ="greece"] { --accent:#E8E4D8; --accent-highlight:#FFFFFF; --surface:#101C3A; --glow:#5B8DD6; } /* marble white & sea blue */
+[data-civ="rome"]   { --accent:#B3202E; --accent-highlight:#E8C36A; --surface:#220A10; --glow:#B3202E; } /* imperial crimson & gold */
+/* Default (no selection) = base Archive Observatory gold/lapis above. */
+
+/* Additional civs */
+[data-civ="moors"] { --accent:#1F8F8A; --accent-highlight:#F3E6C4; --surface:#0A1F2A; --glow:#D9A441; } /* Andalusian zellige teal & gold */
+[data-civ="inca"]  { --accent:#D9A21B; --accent-highlight:#F6E3A3; --surface:#2A1A10; --glow:#B5472E; } /* Inca gold & Andean terracotta */
+[data-civ="maya"]  { --accent:#2FA36B; --accent-highlight:#CFEFD9; --surface:#0B2218; --glow:#3FC1B4; } /* jade & cenote turquoise */
+/* Additional civ themes (Watershaper). Same form as tokens-style-c.css. Accents chosen bright enough for dark surfaces. */
+[data-civ="olmec"]             { --accent:#6DB36A; --accent-highlight:#D3EBC8; --surface:#0C1D12; --glow:#4FA38A; } /* jade green & basalt */
+[data-civ="kush"]              { --accent:#E2A23A; --accent-highlight:#FBE2A8; --surface:#2A1A0C; --glow:#C4562F; } /* Nubian gold & sandstone ember */
+[data-civ="achaemenid-persia"] { --accent:#4FB3D9; --accent-highlight:#F1E2B8; --surface:#0A1D33; --glow:#D9B04A; } /* Persepolis lapis & gold */
+[data-civ="aksum"]             { --accent:#C9B77A; --accent-highlight:#F2E8C4; --surface:#1A1710; --glow:#B8472E; } /* granite stelae & Ethiopian ochre */
+[data-civ="khmer"]             { --accent:#D98A3D; --accent-highlight:#F6D9A8; --surface:#1F1409; --glow:#7FA35B; } /* Angkor sandstone & lotus green */
+[data-civ="mali"]              { --accent:#D9732F; --accent-highlight:#F7D3A3; --surface:#2A150A; --glow:#E3B341; } /* Sahel mud-brick ochre & gold */
+/* Id aliases so the timeline ids match the artwork ids */
+[data-civ="ancient-china"]  { --accent:#6FA886; --accent-highlight:#CDE8D6; --surface:#0C211A; --glow:#6FA886; }
+[data-civ="ancient-greece"] { --accent:#E8E4D8; --accent-highlight:#FFFFFF; --surface:#101C3A; --glow:#5B8DD6; }
+/* Archive Observatory themes for the 16 newer civs (Watershaper, 2026-12-13). Same form as above. */
+[data-civ="assyria"]             { --accent:#D1A05A; --accent-highlight:#F3DDB0; --surface:#1E150C; --glow:#B5532E; } /* Nineveh sandstone & lamassu gold */
+[data-civ="babylon"]             { --accent:#4A86D8; --accent-highlight:#F2D27A; --surface:#0A1633; --glow:#E2B33F; } /* Ishtar Gate cobalt glaze & gold */
+[data-civ="hittites"]            { --accent:#9DB0C4; --accent-highlight:#E4ECF4; --surface:#12181F; --glow:#C8783A; } /* Anatolian storm-slate & bronze */
+[data-civ="phoenicia-carthage"]  { --accent:#B45FBF; --accent-highlight:#F2D6F0; --surface:#1D0B23; --glow:#D9A441; } /* Tyrian purple & Cothon gold */
+[data-civ="maurya-gupta"]        { --accent:#E58A2B; --accent-highlight:#FFD9A0; --surface:#2A0F10; --glow:#F0B03C; } /* Sanchi saffron & lotus maroon */
+[data-civ="han-china"]           { --accent:#E2573B; --accent-highlight:#F5D79A; --surface:#1A0F0D; --glow:#E8B04A; } /* Han lacquer cinnabar & gold */
+[data-civ="aztec"]               { --accent:#E88A2E; --accent-highlight:#FFD58A; --surface:#130F14; --glow:#2FBF9B; } /* Marigold & obsidian, quetzal turquoise */
+[data-civ="parthia-sasanian"]    { --accent:#8A7BE0; --accent-highlight:#E6DDFA; --surface:#0F0B2A; --glow:#D9B04A; } /* Ctesiphon indigo & silver-gold */
+[data-civ="byzantium"]           { --accent:#D9B454; --accent-highlight:#FFF0C0; --surface:#1F0A1C; --glow:#8E2A6B; } /* Imperial porphyry & mosaic gold */
+[data-civ="islamic-caliphates"]  { --accent:#34B07A; --accent-highlight:#F0E2B0; --surface:#07231A; --glow:#D9B04A; } /* Abbasid emerald & gold */
+[data-civ="great-zimbabwe-swahili"] { --accent:#D9964F; --accent-highlight:#F2D2A8; --surface:#1E140E; --glow:#3FA7A0; } /* Granite ochre & Indian Ocean teal */
+[data-civ="norse"]               { --accent:#8FB8D8; --accent-highlight:#E3F0F8; --surface:#0B1620; --glow:#5FD0B0; } /* Fjord steel-blue & aurora green */
+[data-civ="mongols"]             { --accent:#A9B04A; --accent-highlight:#EFF0C0; --surface:#14170B; --glow:#4D9DE0; } /* Steppe grass & Eternal Blue Sky */
+[data-civ="caral-chavin"]        { --accent:#C98B6B; --accent-highlight:#F2D5C0; --surface:#231512; --glow:#5FA39A; } /* Andean adobe & coastal turquoise */
+[data-civ="kerma"]               { --accent:#E06A3C; --accent-highlight:#F6C9A0; --surface:#1F0F0B; --glow:#E6B34A; } /* Kerma red-ware & Nubian gold */
+[data-civ="cahokia"]             { --accent:#D08A52; --accent-highlight:#F5DDBE; --surface:#101E22; --glow:#8FBF5A; } /* Mississippi copper & mound green */

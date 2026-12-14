@@ -1,0 +1,337 @@
+/* Halo Timeline - structural styles. Every visual value is a --ht-* custom property.
+   Defaults live in :where() (zero specificity) so a theme can override them with
+   `.halo-timeline { --ht-...: ... }` from any stylesheet loaded after or before this one. */
+:where(.halo-timeline) {
+  --ht-bg: transparent;
+  --ht-text: #EDE6D6;
+  --ht-text-muted: #A9B4C2;
+  --ht-accent: #D4A64A;          /* rings, ticks, core lines */
+  --ht-accent-strong: #F1DFAF;   /* selected */
+  --ht-accent-text: var(--ht-accent); /* accent used for small text; themes may lighten it for AA */
+  --ht-surface: #0B1A3A;          /* tint for translucent button/panel fills */
+  --ht-glow: var(--ht-accent-strong); /* selection glow */
+  --ht-glow-cool: rgb(127,168,232);   /* Story pop-up halo */
+  --ht-band: #6F8FA6;            /* faint lane band */
+  --ht-band-opacity: .28;
+  --ht-item-opacity: .35;        /* how strongly the per-civ colour tints its band */
+  --ht-core-width: 1px;
+  --ht-focus: #F1DFAF;
+  --ht-medallion-fill: #0B1A3A;
+  --ht-medallion-ring: #D4A64A;
+  --ht-medallion-star: #D4A64A;
+  --ht-medallion-size: 26px;
+  --ht-target-size: 44px;
+  --ht-panel-bg: linear-gradient(180deg, color-mix(in srgb, var(--ht-surface) 90%, transparent), rgba(5,7,13,.92));
+  --ht-panel-border: color-mix(in srgb, var(--ht-accent) 45%, transparent);
+  --ht-font-label: Georgia, serif;
+  --ht-font-mono: ui-monospace, Menlo, Consolas, monospace;
+  --ht-font-heading: Georgia, serif;
+  --ht-font-body: Georgia, serif;
+  --ht-label-size: 14px;
+  --ht-tick-size: 10.5px;
+  /* geometry (read by JS) */
+  --ht-lane-pitch: 30;
+  --ht-band-width: 14;
+  --ht-sweep-deg: 74;
+  --ht-min-inner-radius: 160;
+  --ht-side-margin: 28;
+  --ht-top-pad: 8;
+  --ht-earth-reveal: 210;
+  --ht-earth-gap: 26;
+  --ht-window: 1;
+  --ht-min-span-px: 44;
+  --ht-ellipse: .71;             /* ry/rx of the halo (1 = circle); mockup rx 660 / ry 470 */
+  --ht-max-lanes: 8;             /* v0.5.0: 32 civs; more lanes than this -> compact mode (pitch squeezed) */
+  --ht-min-lane-pitch: 16;
+  --ht-spokes: 1;                /* v0.2.5: faint year spokes under the major ticks */
+  --ht-spoke-opacity: .32;
+  --ht-fit-sweep: 0;             /* 1 = shrink the sweep so the whole window stays inside the stage */
+  --ht-earth-reveal-frac: 0;     /* > 0: show at least this fraction of the globe's diameter */
+  --ht-bottom-slot: 0;           /* px kept free under a wrapping halo (sweep > 90) for stage controls */
+  --ht-earth-reveal-w: .23;      /* landscape: reveal at least this x stage width (phones / wrap mode: 0) */
+  --ht-bottom-strip: 0;          /* phones: px strip under the globe (not drawn on) that holds the globe zoom pill */
+}
+@media (max-width: 640px) {
+  :where(.halo-timeline) { --ht-sweep-deg: 52; --ht-lane-pitch: 30; --ht-earth-reveal: 150; --ht-window: .5; --ht-label-size: 13px;
+    --ht-max-lanes: 5; --ht-min-lane-pitch: 17; --ht-ellipse: .8; --ht-min-inner-radius: 120; --ht-side-margin: 10;
+    /* v0.2.5: the ring is wider than a phone, so fit the sweep to the screen: the whole window and its dates stay visible */
+    --ht-fit-sweep: 1; --ht-side-margin: 16; --ht-earth-reveal: 190; --ht-earth-reveal-w: 0;
+    --ht-bottom-strip: 58; /* strip under the globe for the zoom pill (see .has-strip below) */ }
+}
+/* v0.2.5 portrait tablets / half-window (taller than wide, 520px+): the halo wraps down around the whole globe.
+   Longer arc (sweep past 90 deg, slightly tall ellipse), collapsed lane pitch so the inner lanes stay large,
+   the full time range in view, and the whole Earth inside the innermost lane. */
+@media (orientation: portrait) and (min-width: 520px) and (max-width: 1100px) {
+  /* v0.2.5 follow-up: pitch 18.75 -> 16.5, gap 22 -> 16, margin 36 -> 30: inner lane (and globe) about 25px larger */
+  :where(.halo-timeline) { --ht-sweep-deg: 108; --ht-ellipse: 1.1; --ht-window: 1; --ht-max-lanes: 4; --ht-min-lane-pitch: 16.5;
+    --ht-lane-pitch: 30; --ht-min-inner-radius: 110; --ht-side-margin: 30; --ht-fit-sweep: 0; --ht-earth-reveal: 150;
+    --ht-earth-reveal-frac: 1; --ht-earth-gap: 16; --ht-label-size: 13px; --ht-bottom-slot: 60; --ht-earth-reveal-w: 0; }
+}
+
+.halo-timeline { position: relative; color: var(--ht-text); background: var(--ht-bg); font-family: var(--ht-font-body); }
+.ht-sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.ht-stage { position: relative; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; outline: none; }
+.ht-stage:focus-visible { box-shadow: inset 0 0 0 2px var(--ht-focus); }
+.ht-stage.is-dragging { cursor: grabbing; }
+.ht-globe, .ht-globe canvas { position: absolute; inset: 0; pointer-events: none; }
+.ht-svg { position: relative; display: block; width: 100%; max-width: none; height: auto; overflow: hidden; }
+.ht-overlay { position: absolute; inset: 0; pointer-events: none; }
+
+/* engraved ring + ticks */
+.ht-ring-outer, .ht-ring-outer2, .ht-guide-inner { fill: none; stroke: var(--ht-accent); }
+.ht-ring-outer { stroke-width: 1.2; opacity: .9; }
+.ht-ring-outer2 { stroke-width: .6; opacity: .5; }
+.ht-guide-inner { stroke-width: .6; opacity: .25; stroke-dasharray: 2 5; }
+.ht-tick { stroke: var(--ht-accent); stroke-width: .7; opacity: .6; }
+.ht-tick-major { stroke-width: 1.1; opacity: 1; }
+.ht-tick-label { fill: var(--ht-accent-text); font: var(--ht-tick-size) var(--ht-font-mono); letter-spacing: .08em; paint-order: stroke; stroke: rgba(5,7,13,.75); stroke-width: 3px; }
+/* v0.2.5: year spokes from each major tick through the lanes (alignment guide); --ht-spokes: 0 turns them off */
+.ht-spoke { stroke: var(--ht-accent); stroke-width: .6; stroke-dasharray: 1 4; opacity: var(--ht-spoke-opacity); }
+
+/* spans */
+/* v0.2.1: every arc path is stroke-only. .ht-ext was missing here, so the dashed "wider dating" arcs were
+   filled black (SVG default fill): dark chord-shaped wedges that grew huge when zooming in. */
+.ht-svg path, .ht-band, .ht-phase, .ht-core, .ht-fuzz, .ht-ext, .ht-span, .ht-ring { fill: none; }
+.ht-band { stroke: var(--ht-band); stroke-width: calc(var(--ht-eff-band, var(--ht-band-width)) * 1px); opacity: var(--ht-band-opacity); }
+.ht-span-g[style*="--ht-item-color"] .ht-band { stroke: var(--ht-item-color); opacity: var(--ht-item-opacity); }
+.ht-phase { stroke: var(--ht-accent); stroke-width: calc(var(--ht-eff-band, var(--ht-band-width)) * 1px); opacity: .08; }
+.ht-phase-1 { opacity: .2; }
+.ht-core { stroke: var(--ht-accent); stroke-width: var(--ht-core-width); }
+.ht-fuzz { stroke: var(--ht-band); stroke-width: calc(var(--ht-eff-band, var(--ht-band-width)) * 1px); stroke-dasharray: 2 3; opacity: .9; }
+.ht-span { stroke: transparent; stroke-width: calc(var(--ht-eff-pitch, var(--ht-lane-pitch)) * 1px); cursor: pointer; pointer-events: stroke; }
+.ht-span:focus { outline: none; }
+.ht-span-g:hover .ht-core { stroke: var(--ht-accent-strong); stroke-width: calc(var(--ht-core-width) + 1px); }
+.ht-span-g.is-selected .ht-core { stroke: var(--ht-accent-strong); stroke-width: calc(var(--ht-core-width) + 1.2px); filter: drop-shadow(0 0 4px var(--ht-accent-strong)); }
+.ht-ext { stroke: var(--ht-accent); stroke-width: 1.2px; stroke-dasharray: 1 5; stroke-linecap: round; opacity: .75; }
+.ht-span-g[style*="--ht-item-color"] .ht-ext { stroke: color-mix(in srgb, var(--ht-item-color) 45%, var(--ht-accent)); }
+.ht-span-g.is-selected .ht-ext { stroke: var(--ht-accent-strong); opacity: 1; stroke-width: 2px; }
+/* compact (phone) mode: squeezed lanes; the selected civ's lane is emphasised */
+.halo-timeline.is-compact { --ht-label-size: 11.5px; --ht-medallion-size: 22px; }
+.halo-timeline.is-compact.has-selection .ht-span-g:not(.is-selected) { opacity: .55; }
+.halo-timeline.is-compact .ht-span-g.is-selected .ht-band { stroke-width: calc(var(--ht-eff-pitch) * 1px); opacity: .55; }
+.ht-ring { stroke-linecap: round; pointer-events: none; }
+.ht-ring-select { stroke: var(--ht-accent-strong); stroke-width: calc(var(--ht-eff-band, var(--ht-band-width)) * 1px + 6px); opacity: .22; }
+.ht-ring-focus { stroke: var(--ht-focus); stroke-width: calc(var(--ht-band-width) * 1px + 8px); opacity: .9; fill: none; stroke-opacity: .0; outline: none; }
+.ht-ring-focus { stroke-opacity: 1; stroke-width: 2px; stroke-dasharray: 4 3; transform-box: fill-box; }
+.ht-label { fill: var(--ht-text); font: italic var(--ht-label-size) var(--ht-font-label); paint-order: stroke; stroke: rgba(5,7,13,.8); stroke-width: 3px; }
+.ht-span-g.is-priority + .ht-label, .ht-labels .ht-label { letter-spacing: .01em; }
+.ht-phase-label { fill: var(--ht-text-muted); font: 9.5px var(--ht-font-mono); letter-spacing: .12em; text-transform: uppercase; paint-order: stroke; stroke: rgba(5,7,13,.85); stroke-width: 3px; }
+.ht-labels { pointer-events: none; }
+
+/* medallion buttons (links) at span midpoints */
+.ht-open { position: absolute; left: calc(var(--ht-target-size) / -2); top: calc(var(--ht-target-size) / -2); width: var(--ht-target-size); height: var(--ht-target-size);
+  display: grid; place-items: center; pointer-events: auto; border-radius: 50%; text-decoration: none; }
+.ht-open[hidden] { display: none; }
+.ht-medallion { position: relative; width: var(--ht-medallion-size); height: var(--ht-medallion-size); border-radius: 50%;
+  background: var(--ht-medallion-fill); border: 1.5px solid var(--ht-medallion-ring); box-shadow: 0 0 0 3px rgba(5,7,13,.7), 0 0 0 4px color-mix(in srgb, var(--ht-accent) 35%, transparent);
+  transition: box-shadow .2s, transform .2s; }
+.ht-medallion::before { content: ""; position: absolute; inset: 22%; background: var(--ht-medallion-star);
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+.ht-open:hover .ht-medallion { transform: scale(1.12); }
+.ht-open.is-selected .ht-medallion { border-color: var(--ht-accent-strong); box-shadow: 0 0 0 3px rgba(5,7,13,.7), 0 0 0 4px var(--ht-accent-strong), 0 0 18px 4px color-mix(in srgb, var(--ht-glow) 55%, transparent); }
+.ht-open.is-selected .ht-medallion::before { background: var(--ht-accent-strong); }
+.ht-open:focus-visible { outline: 2px solid var(--ht-focus); outline-offset: -2px; }
+
+/* globe pin label */
+.ht-pin { position: absolute; left: 0; top: 0; font: 11px var(--ht-font-mono); letter-spacing: .1em; color: var(--ht-accent-strong);
+  background: rgba(5,7,13,.75); border: 1px solid var(--ht-panel-border); padding: 2px 8px; white-space: nowrap; text-transform: uppercase; }
+
+/* controls */
+.ht-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; padding: 10px 12px; }
+.ht-btn { min-height: 44px; min-width: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--ht-accent); background: color-mix(in srgb, var(--ht-surface) 55%, transparent);
+  color: var(--ht-accent-strong); font: 12px var(--ht-font-mono); letter-spacing: .14em; text-transform: uppercase; cursor: pointer; }
+.ht-btn:hover { background: color-mix(in srgb, var(--ht-accent) 18%, transparent); }
+.ht-btn[aria-disabled="true"] { opacity: .45; cursor: default; }
+.ht-btn:focus-visible { outline: 3px solid var(--ht-focus); outline-offset: 2px; }
+.ht-hint { flex-basis: 100%; text-align: center; font: 11px var(--ht-font-mono); color: var(--ht-text-muted); letter-spacing: .06em; }
+
+/* detail card */
+.ht-detail { max-width: 40rem; margin: 8px auto 16px; padding: 18px 22px; background: var(--ht-panel-bg); border: 1px solid var(--ht-panel-border);
+  outline: 1px solid color-mix(in srgb, var(--ht-accent) 18%, transparent); outline-offset: 4px; }
+.ht-detail[hidden], .ht-list[hidden] { display: none; }
+.ht-detail-kicker { margin: 0 0 4px; font: 10.5px var(--ht-font-mono); letter-spacing: .24em; text-transform: uppercase; color: var(--ht-accent-text); }
+.ht-detail-title { margin: 0; font: 500 2rem/1.1 var(--ht-font-heading); color: var(--ht-text); }
+.ht-detail-dates { margin: 6px 0; font: 12px var(--ht-font-mono); letter-spacing: .08em; color: var(--ht-accent-text); }
+.ht-detail-outer, .ht-detail-pins { margin: 0 0 6px; font: 11.5px/1.5 var(--ht-font-mono); letter-spacing: .04em; color: var(--ht-text-muted); }
+.ht-detail-region { margin: 0 0 8px; font-style: italic; color: var(--ht-text-muted); }
+.ht-detail-summary { margin: 0 0 10px; line-height: 1.55; }
+.ht-detail-more { margin: 6px 0; font-size: .95rem; }
+.ht-detail-more summary { cursor: pointer; font: 11px var(--ht-font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--ht-accent-text); min-height: 32px; display: flex; align-items: center; }
+.ht-detail a { color: var(--ht-accent-strong); }
+.ht-src-type { color: var(--ht-text-muted); font-size: .85em; }
+.ht-cta { display: inline-flex; align-items: center; min-height: 44px; margin-top: 8px; padding: 0 22px; border-radius: 999px; background: var(--ht-accent-text);
+  color: #05070D !important; text-decoration: none; font: 12px var(--ht-font-mono); letter-spacing: .2em; text-transform: uppercase; }
+.ht-cta:focus-visible { outline: 3px solid var(--ht-focus); outline-offset: 3px; }
+
+/* list alternative & no-JS fallback */
+.ht-list, .ht-fallback { max-width: 46rem; margin: 0 auto 16px; padding: 0 16px; }
+.ht-list ol, .ht-fallback ol { padding-left: 1.4em; }
+.ht-list li, .ht-fallback li { margin: 6px 0; }
+.ht-list-dates, .ht-fallback .ht-list-dates { font: 12px var(--ht-font-mono); color: var(--ht-accent-text); }
+.ht-list-region { color: var(--ht-text-muted); font-style: italic; }
+.ht-list a, .ht-fallback a { color: var(--ht-accent-strong); }
+.ht-error { padding: 16px; text-align: center; color: var(--ht-text-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ht-medallion, .ht-open:hover .ht-medallion { transition: none; transform: none; }
+}
+@media (forced-colors: active) {
+  .ht-core, .ht-ring-outer { stroke: CanvasText; } .ht-medallion { border-color: ButtonText; }
+}
+
+/* ---------- milestones (markers along a civ's span) ---------- */
+:where(.halo-timeline) {
+  --ht-ms-size: 12px; --ht-ms-target: 24px; --ht-ms-min-gap-px: 70;
+  --ht-ms-conquest: #E0705A; --ht-ms-ruler: #F1DFAF; --ht-ms-building: #C9A27A; --ht-ms-trade: #5FC0B0;
+  --ht-ms-tech: #7FA8E8; --ht-ms-religion: #B99AE8; --ht-ms-culture: #E89AC0; --ht-ms-collapse: #9AA3AE; --ht-ms-other: #D4A64A;
+}
+.ht-ms { position: absolute; left: calc(var(--ht-ms-target) / -2); top: calc(var(--ht-ms-target) / -2); width: var(--ht-ms-target); height: var(--ht-ms-target);
+  display: grid; place-items: center; padding: 0; border: 0; background: none; cursor: pointer; pointer-events: auto; --c: var(--ht-ms-other); }
+.ht-ms[hidden], .ht-ms-label[hidden] { display: none; }
+.ht-ms-shape { width: var(--ht-ms-size); height: var(--ht-ms-size); background: var(--c); box-shadow: 0 0 0 2px rgba(5,7,13,.85); transition: transform .15s; }
+.ht-ms:hover .ht-ms-shape, .ht-ms.is-active .ht-ms-shape { transform: scale(1.35); }
+.ht-ms:focus-visible { outline: 2px solid var(--ht-focus); outline-offset: 0; border-radius: 50%; }
+.ht-ms.is-placeholder .ht-ms-shape { opacity: .75; }
+/* one shape + colour per category */
+.ht-ms-conquest { --c: var(--ht-ms-conquest); } .ht-ms-conquest .ht-ms-shape { clip-path: polygon(50% 0, 100% 100%, 0 100%); box-shadow: none; }
+.ht-ms-ruler { --c: var(--ht-ms-ruler); }       .ht-ms-ruler .ht-ms-shape { transform: rotate(45deg) scale(.85); }
+.ht-ms-ruler:hover .ht-ms-shape, .ht-ms-ruler.is-active .ht-ms-shape { transform: rotate(45deg) scale(1.15); }
+.ht-ms-building { --c: var(--ht-ms-building); } .ht-ms-building .ht-ms-shape { border-radius: 1px; }
+.ht-ms-trade { --c: var(--ht-ms-trade); }       .ht-ms-trade .ht-ms-shape { border-radius: 50%; }
+.ht-ms-tech { --c: var(--ht-ms-tech); }         .ht-ms-tech .ht-ms-shape { clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%); box-shadow: none; }
+.ht-ms-religion { --c: var(--ht-ms-religion); } .ht-ms-religion .ht-ms-shape { clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); box-shadow: none; transform: scale(1.25); }
+.ht-ms-culture { --c: var(--ht-ms-culture); }   .ht-ms-culture .ht-ms-shape { border-radius: 50%; background: transparent; border: 2.5px solid var(--c); }
+.ht-ms-collapse { --c: var(--ht-ms-collapse); } .ht-ms-collapse .ht-ms-shape { clip-path: polygon(0 0, 100% 0, 50% 100%); box-shadow: none; }
+.ht-ms-label { position: absolute; left: 0; top: 0; pointer-events: none; font: 10px/13px var(--ht-font-mono); letter-spacing: .02em; color: var(--ht-accent-strong);
+  background: rgba(5,7,13,.78); padding: 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ht-ms-panel { position: relative; max-width: 40rem; margin: 8px auto; padding: 12px 40px 12px 18px; background: var(--ht-panel-bg); border: 1px solid var(--ht-panel-border); border-left: 3px solid var(--ht-accent); }
+.ht-ms-panel[hidden] { display: none; }
+.ht-ms-title { margin: 0 0 6px; font: 500 1.25rem/1.2 var(--ht-font-heading); color: var(--ht-text); }
+.ht-ms-panel p { margin: 0 0 6px; line-height: 1.5; }
+.ht-ms-sources { margin: 4px 0 0; padding-left: 1.2em; font-size: .9rem; }
+.ht-ms-panel a { color: var(--ht-accent-strong); }
+.ht-ms-close { position: absolute; top: 6px; right: 6px; width: 32px; height: 32px; border: 1px solid var(--ht-panel-border); border-radius: 50%; background: none; color: var(--ht-accent-strong); cursor: pointer; font-size: 18px; line-height: 1; }
+@media (prefers-reduced-motion: reduce) { .ht-ms-shape { transition: none; } }
+@media (forced-colors: active) { .ht-ms-shape { background: ButtonText; } }
+
+/* ---------- detail actions, Story button ---------- */
+.ht-cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 8px; }
+.ht-cta-row .ht-cta { margin-top: 0; }
+.ht-story-btn { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--ht-accent); background: color-mix(in srgb, var(--ht-surface) 60%, transparent);
+  color: var(--ht-accent-strong); font: 12px var(--ht-font-mono); letter-spacing: .2em; text-transform: uppercase; cursor: pointer;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--ht-glow-cool) 25%, transparent) inset; }
+.ht-story-btn::before { content: "◈ "; color: var(--ht-accent-text); }
+.ht-story-btn:hover { background: color-mix(in srgb, var(--ht-accent) 16%, transparent); }
+.ht-story-btn:focus-visible { outline: 3px solid var(--ht-focus); outline-offset: 2px; }
+.ht-story-btn-sm { min-height: 32px; padding: 0 12px; margin-left: 8px; font-size: 10.5px; letter-spacing: .14em; }
+.ht-globe-error { max-width: 40rem; margin: 6px auto; padding: 8px 14px; border: 1px solid var(--ht-panel-border); color: var(--ht-accent-strong);
+  font: 12px var(--ht-font-mono); text-align: center; background: rgba(5,7,13,.8); }
+
+/* ---------- Story pop-up: holographic bubble (Style C: translucent lapis + gold, glow, scanlines) ---------- */
+html.ht-story-open { overflow: hidden; }
+.ht-story { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px;
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--ht-surface) 55%, transparent), rgba(5,7,13,.82)); }
+.ht-story[hidden] { display: none; }
+.ht-story-box { position: relative; width: min(320px, 100%); max-height: calc(100vh - 32px); overflow: auto; padding: 14px 14px 14px; border-radius: 16px !important;
+  color: var(--ht-text, #EDE6D6); font-family: var(--ht-font-body, Georgia, serif);
+  background:
+    repeating-linear-gradient(0deg, color-mix(in srgb, var(--ht-glow) 4%, transparent) 0 1px, transparent 1px 3px),
+    linear-gradient(160deg, color-mix(in srgb, var(--ht-surface) 45%, rgba(20,44,96,.78)), color-mix(in srgb, var(--ht-surface) 72%, transparent) 55%, rgba(5,7,13,.86));
+  border: 1px solid color-mix(in srgb, var(--ht-accent) 70%, transparent); border-radius: 22px;
+  box-shadow: 0 0 0 4px rgba(5,7,13,.5), 0 0 28px color-mix(in srgb, var(--ht-glow-cool) 35%, transparent), 0 0 60px color-mix(in srgb, var(--ht-accent) 18%, transparent), inset 0 0 40px color-mix(in srgb, var(--ht-glow-cool) 18%, transparent);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  animation: ht-holo-in .35s cubic-bezier(.2,.8,.2,1); }
+.ht-story-title { margin: 0 40px 8px 2px; font: 500 1.2rem/1.2 var(--ht-font-heading, Georgia, serif); color: var(--ht-accent-strong, #F1DFAF);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--ht-glow) 35%, transparent); }
+.ht-story-quotes { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 6px; }
+.ht-story-quotes figure { margin: 0; padding: 6px 10px; border-left: 2px solid var(--ht-accent, #D4A64A); background: rgba(5,7,13,.35); }
+.ht-story-quotes blockquote { margin: 0 0 2px; font-style: italic; font-size: .95rem; line-height: 1.35; }
+.ht-story-quotes figcaption { font: 10px/1.4 var(--ht-font-mono, monospace); letter-spacing: .06em; color: var(--ht-text-muted, #A9B4C2); }
+.ht-q-tag { color: var(--ht-accent-text, var(--ht-accent, #D4A64A)); }
+.ht-q-unverified { opacity: .75; font-style: italic; }
+.ht-story-quotes .is-placeholder blockquote { opacity: .8; }
+.ht-story-close { position: absolute; top: 6px; right: 6px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--ht-accent) 60%, transparent);
+  background: rgba(5,7,13,.5); color: var(--ht-accent-strong, #F1DFAF); font-size: 22px; line-height: 1; cursor: pointer; }
+.ht-story-close:focus-visible, .ht-story .ht-cta:focus-visible { outline: 3px solid var(--ht-focus, #F1DFAF); outline-offset: 2px; }
+.ht-story .ht-cta { display: flex; justify-content: center; align-items: center; min-height: 40px; padding: 0 14px; letter-spacing: .14em !important; border-radius: 999px; background: var(--ht-accent-text, var(--ht-accent, #D4A64A));
+  color: #05070D; text-decoration: none; font: 12px var(--ht-font-mono, monospace); letter-spacing: .2em; text-transform: uppercase; }
+@keyframes ht-holo-in { from { opacity: 0; transform: translateY(8px) scale(.97); filter: blur(2px); } to { opacity: 1; transform: none; filter: none; } }
+@media (prefers-reduced-motion: reduce) { .ht-story-box { animation: none; } }
+@media (forced-colors: active) { .ht-story-box { border: 2px solid CanvasText; } }
+
+/* ---------- milestone labels: collision-aware (placed by JS), hover/focus peek ---------- */
+.ht-ms.has-label .ht-ms-shape { box-shadow: 0 0 0 2px rgba(5,7,13,.85), 0 0 0 3px var(--ht-ms-label-ring, color-mix(in srgb, var(--ht-glow) 35%, transparent)); }
+.ht-ms-zoom { margin: 4px 0 6px; min-height: 36px; font-size: 11px; }
+.ht-ms-list { margin: 0; padding-left: 1.4em; }
+.ht-ms-list li { margin: 2px 0; }
+.ht-ms-list-btn { min-height: 32px; padding: 2px 4px; border: 0; background: none; color: var(--ht-accent-strong); font: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ht-ms-list-btn:focus-visible { outline: 2px solid var(--ht-focus); outline-offset: 1px; }
+
+/* milestone card: full, wrapped text on hover / focus / tap; positioned by JS inside the viewport */
+.ht-ms-card { position: absolute; left: 0; top: 0; z-index: 6; box-sizing: border-box; max-width: calc(100% - 16px);
+  padding: .6rem .8rem .7rem; color: var(--ht-text); background: var(--ht-ms-card-bg, color-mix(in srgb, var(--ht-surface) 97%, transparent));
+  border: 1px solid var(--ht-panel-border, rgba(241,220,160,.45)); border-radius: 6px; box-shadow: 0 6px 24px rgba(0,0,0,.45);
+  font-size: .86rem; line-height: 1.4; white-space: normal; overflow-wrap: anywhere; pointer-events: auto; }
+.ht-ms-card[hidden] { display: none; }
+.ht-ms-card::after { content: ""; position: absolute; left: var(--ht-card-arrow-x, 50%); bottom: -7px; width: 12px; height: 12px; margin-left: -6px;
+  background: inherit; border: inherit; border-width: 0 1px 1px 0; transform: rotate(45deg); }
+.ht-ms-card.is-below::after { bottom: auto; top: -7px; border-width: 1px 0 0 1px; }
+.ht-ms-card.is-pinned { border-color: var(--ht-accent, #f1dca0); }
+.ht-ms-card p { margin: 0 0 .35rem; }
+.ht-ms-card-kicker { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; opacity: .8; padding-right: 1.6rem; }
+.ht-ms-card-title strong { display: block; font-size: .95rem; }
+.ht-ms-card-year { display: block; font-family: var(--ht-font-mono, monospace); font-size: .75rem; color: var(--ht-accent-text, var(--ht-accent, #f1dca0)); }
+.ht-ms-card-desc { margin-bottom: .5rem !important; }
+.ht-ms-card-link { color: var(--ht-link, #9fd3ff); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.ht-ms-card-link::after { content: " →"; }
+.ht-ms-card-close { position: absolute; top: .25rem; right: .3rem; width: 1.9rem; height: 1.9rem; border: 0; border-radius: 4px; background: transparent; color: inherit; font-size: 1.2rem; line-height: 1; cursor: pointer; }
+.ht-ms-card a:focus-visible, .ht-ms-card button:focus-visible { outline: 2px solid var(--ht-accent, #f1dca0); outline-offset: 2px; }
+@media (forced-colors: active) { .ht-ms-card { border: 1px solid CanvasText; background: Canvas; color: CanvasText; } }
+
+/* ---- territory on the globe (v0.2.1, optional; only when window.HALO_TERRITORY is present) ---- */
+.halo-timeline { --ht-territory: var(--ht-earth-pin, #D4A64A); }
+.ht-terr-cap { max-width: 40rem; margin: 4px auto 6px; padding: 6px 12px 7px; text-align: center; font-size: .85rem; line-height: 1.4;
+  border: 1px solid color-mix(in srgb, var(--ht-accent, #D4A64A) 40%, transparent); border-radius: 10px;
+  background: color-mix(in srgb, var(--ht-surface, #0B1A3A) 55%, rgba(5,7,13,.7)); }
+.ht-terr-head { margin: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: .2rem .5rem; }
+.ht-terr-badge { font: 500 .66rem var(--ht-font-mono, monospace); letter-spacing: .14em; text-transform: uppercase; padding: .1rem .5rem;
+  border-radius: 999px; border: 1px dashed color-mix(in srgb, var(--ht-accent, #D4A64A) 70%, transparent); color: var(--ht-accent-text, var(--ht-accent, #D4A64A)); }
+.ht-terr-peak { font: 500 .66rem var(--ht-font-mono, monospace); letter-spacing: .14em; text-transform: uppercase; color: var(--ht-text-muted, #B9B3A4); }
+.ht-terr-label { color: var(--ht-text, #EDE6D6); }
+.ht-terr-meta { margin: .15rem 0 0; font: .75rem var(--ht-font-mono, monospace); color: var(--ht-accent-text, var(--ht-accent, #D4A64A)); }
+.ht-terr-notes { margin-top: .2rem; text-align: left; }
+.ht-terr-notes summary { cursor: pointer; text-align: center; font-size: .8rem; color: var(--ht-text-muted, #B9B3A4); }
+.ht-terr-notes p { margin: .3rem 0 0; }
+.ht-terr-approx { margin: .3rem 0 0; font-size: .76rem; color: var(--ht-text-muted, #B9B3A4); }
+.ht-terr-attr { margin: .3rem 0 0; font-size: .72rem; color: var(--ht-text-muted, #B9B3A4); }
+.ht-ms-terr { font-size: .9rem; }
+.ht-ms-terr .ht-terr-badge { margin-right: .3rem; }
+/* confidence: always spelled out ("Confidence: low"); low adds a dashed outline + warning glyph (not colour alone) */
+.ht-terr-conf { display: inline-block; margin-left: .45rem; padding: 0 .45rem; border-radius: 999px; border: 1px solid currentColor;
+  font: 600 .7rem var(--ht-font-mono, monospace); letter-spacing: .04em; color: var(--ht-text, #F3EBDD); white-space: nowrap; }
+.ht-terr-conf[data-level="low"] { border-style: dashed; color: #F4C77B; }
+.ht-terr-conf[data-level="low"]::before { content: "\26A0\FE0E  "; }
+.ht-ms-terr .ht-terr-conf { margin: 0 .2rem; }
+/* on-globe chip: bottom centre of the globe while a territory is drawn */
+.ht-terr-chip { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); pointer-events: none; white-space: nowrap;
+  font: 600 10px var(--ht-font-mono, monospace); letter-spacing: .16em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px;
+  color: var(--ht-text, #F3EBDD); background: rgba(5,7,13,.82); border: 1px dashed var(--ht-accent, #D4A64A); z-index: 2; }
+.ht-terr-chip[hidden] { display: none; }
+
+/* v0.2.5 wrapping halo (portrait tablets / half windows): the globe sits inside the ring, so keep its
+   coordinates label compact (two lines) instead of one long line running out over the lanes */
+.halo-timeline.is-wrap .ht-pin { white-space: normal; max-width: 13em; font-size: 10px; letter-spacing: .06em; line-height: 1.3; }
+/* narrow end of the wrap range (about 520-660px wide): smaller gaps so the globe inside the ring stays as large as possible,
+   and a lower inner-radius floor so the ring (and its side dates) still fits inside 520px */
+@media (orientation: portrait) and (min-width: 520px) and (max-width: 660px) {
+  .halo-timeline { --ht-earth-gap: 12; --ht-min-inner-radius: 96; }
+}
+
+/* v0.2.5 phones: the globe zoom pill (.hg-zoom, injected by halo-globe.js) sits centred in a strip under the
+   globe instead of on top of the Earth. The globe layer stops at the strip; the timeline gives the globe the
+   shorter height, so the pin and 'Approximate borders' chip stay on the Earth. */
+.halo-timeline.has-strip .ht-globe { bottom: var(--ht-eff-bottom-strip, 0px); }
+.halo-timeline.has-strip .ht-stage { background: linear-gradient(to top, color-mix(in srgb, var(--ht-accent) 5%, transparent) calc(var(--ht-eff-bottom-strip, 0px) - 1px),
+  color-mix(in srgb, var(--ht-accent) 35%, transparent) 0, color-mix(in srgb, var(--ht-accent) 35%, transparent) var(--ht-eff-bottom-strip, 0px), transparent 0); }
+.halo-timeline.has-strip .ht-stage > .hg-zoom { left: 50%; right: auto; transform: translateX(-50%);
+  bottom: max(2px, calc((var(--ht-eff-bottom-strip, 56px) - 44px) / 2)); max-width: calc(100% - 16px); }

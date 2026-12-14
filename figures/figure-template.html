@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- pwa:start (tools/pwa_head.py) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/icons/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ancient History">
+  <meta name="theme-color" content="#05070D">
+  <!-- pwa:end -->
+  <title>[Figure name] | Ancient History</title>
+  <meta name="description" content="[Page description from Researcher goes here]">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/theme.css">
+  <script src="../js/nav.js" defer></script>
+  <!-- pwa-assets:start (tools/pwa_head.py): safe areas, touch sizes, service worker -->
+  <link rel="stylesheet" href="../css/pwa.css">
+  <script src="../js/pwa.js" defer></script>
+  <!-- pwa-assets:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- SHARED HEADER: keep identical across pages (only relative paths differ) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-title" href="../index.html">
+        <!-- SLOT: site-logo (Landscaper). Decorative logo: use alt="" -->
+        <span class="site-title-text">Ancient History</span>
+      </a>
+      <details class="nav-toggle" open>
+        <summary>Menu</summary>
+        <nav class="site-nav" aria-label="Main">
+          <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../index.html#timeline">Timeline</a></li>
+          <li><a href="../civilizations/index.html">Civilizations</a></li>
+          <li><a href="../eras/index.html">Eras</a></li>
+          <li><a href="../figures/index.html" class="is-active">Figures</a></li>
+          <li><a href="../timeline.html">Chronology</a></li>
+          <li><a href="../archive/index.html">Archive</a></li>
+          <li><a href="../sources.html">Sources</a></li>
+          <li><a href="../about.html">About</a></li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../figures/index.html">Figures</a></li>
+        <li><span aria-current="page">[Figure name]</span></li>
+      </ol>
+    </nav>
+    <div class="container container-narrow">
+    <article class="article">
+      <header class="article-header">
+        <p class="eyebrow">Figure</p>
+        <!-- SLOT: title -->
+        <h1 data-slot="title">[Figure name / title goes here]</h1>
+        <!-- SLOT: summary (1–3 sentences) -->
+        <p class="summary" data-slot="summary">[Short summary from Researcher goes here]</p>
+      </header>
+
+      <!-- SLOT: key facts / dates. Use <time datetime="..."> where precise; ancient dates may need plain text + note on uncertainty. -->
+      <dl class="facts">
+        <dt>Lived</dt>
+        <dd data-slot="lived">[Lived from Researcher goes here]</dd>
+        <dt>Civilization</dt>
+        <dd data-slot="civilization">[Civilization from Researcher goes here]</dd>
+        <dt>Known for</dt>
+        <dd data-slot="known-for">[Known for from Researcher goes here]</dd>
+        <dt>Role(s)</dt>
+        <dd data-slot="roles">[Role(s) from Researcher goes here]</dd>
+      </dl>
+
+      <figure class="media" data-slot="hero-image">
+        <!-- SLOT: hero-image (Landscaper/Researcher). Replace src; write meaningful alt text, or alt="" if purely decorative. -->
+        <img src="../assets/images/placeholder.svg" alt="[Alt text: describe the image]" width="800" height="450" loading="lazy">
+        <figcaption data-slot="hero-image-caption">[Image caption and credit/licence goes here]</figcaption>
+      </figure>
+
+      <!-- SLOT: body. Use h2/h3 in order; never skip levels. -->
+      <div class="article-body" data-slot="body">
+        <h2>[Section heading goes here]</h2>
+        <p>[Content from Researcher goes here]</p>
+        <h2>[Section heading goes here]</h2>
+        <p>[Content from Researcher goes here]</p>
+      </div>
+
+      <section class="sources" aria-labelledby="sources-heading" data-slot="sources">
+        <h2 id="sources-heading">Sources</h2>
+        <!-- SLOT: sources. One <li> per source; full entries also belong in /sources.html -->
+        <ol>
+          <li>[Source citation from Researcher goes here]</li>
+          <li>[Source citation from Researcher goes here]</li>
+        </ol>
+      </section>
+    </article>
+    </div>
+  </main>
+
+  <!-- SHARED FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>[Site footer text / credits goes here]</p>
+      <p><a href="../about.html">About this site</a> · <a href="../sources.html">Sources</a></p>
+    </div>
+  </footer>
+</body>
+</html>

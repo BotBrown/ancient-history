@@ -1,0 +1,46 @@
+/* Home-screen app (iPhone) layer, linked last in every page head by tools/pwa_head.py.
+   1. Safe areas: with viewport-fit=cover and a black-translucent status bar the page runs under the notch, the status
+      bar and the home indicator, so the header, footer, page sides and every fixed/sticky layer are padded with env().
+   2. Touch: 44px minimum targets on coarse pointers, a gold tap highlight, 16px form controls (no iOS focus zoom). */
+
+html { -webkit-tap-highlight-color: rgb(212 166 74 / 0.25); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* ---- 1. safe areas ---- */
+/* page sides (landscape notch); the header and footer are near-night like the page, so the gutters match */
+body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+.site-header { padding-top: env(safe-area-inset-top, 0px); }
+.site-footer { padding-bottom: calc(var(--space-4, 1.5rem) + env(safe-area-inset-bottom, 0px)); }
+.skip-link:focus { top: env(safe-area-inset-top, 0px); }
+@media (orientation: landscape) and (max-height: 500px) {
+  .site-nav ul { right: max(var(--space-3, 1rem), env(safe-area-inset-right, 0px)); max-height: calc(100vh - 3.5rem - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
+}
+/* sticky bars stop below the status bar instead of sliding under it */
+.toc { top: env(safe-area-inset-top, 0px); }
+@media (min-width: 64em) { .toc { top: calc(1rem + env(safe-area-inset-top, 0px)); max-height: calc(100vh - 2rem - env(safe-area-inset-top, 0px)); } }
+.arc-recon-label { top: env(safe-area-inset-top, 0px); }
+/* full-screen layers: gallery lightbox (close button, arrows, caption) and the timeline story / milestone overlay */
+.gal-lb { padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
+.ht-story { padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+
+/* ---- 2. touch ---- */
+@media (pointer: coarse) {
+  select, textarea,
+  input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]) { font-size: max(16px, 1em); }
+  select { min-height: 44px; }
+  /* timeline controls that were 30-40px */
+  .ht-detail-more summary, .ht-story-btn-sm, .ht-ms-zoom, .ht-story .ht-cta, .ht-ms-list-btn { min-height: 44px; }
+  .ht-ms-close, .ht-story-close, .ht-ms-card-close { width: 44px; height: 44px; }
+  .site-title, .breadcrumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+  .breadcrumbs ol { align-items: center; }
+  .civ-filter, .civ-filter-cat select, .civ-music-track, .ht-terr-notes summary, .toc-summary { min-height: 44px; }
+  .civ-music-track { min-width: 44px; }
+  input[type="range"] { min-height: 44px; }
+  summary { min-height: 44px; padding-block: 10px; box-sizing: border-box; }
+  .toc-summary, .nav-toggle > summary { padding-block: 0; }
+  .ht-terr-notes summary { display: flex; align-items: center; justify-content: center; }
+  /* inline citation numbers and heading anchors: padding widens the hit area without moving the text */
+  .civ-refs a, .arc-anchor { padding: 8px 5px; margin: -8px -2px; }
+  /* small pills and inline buttons keep their look but get a 44px hit area */
+  .gal-tag { position: relative; }
+  button.gal-tag::after { content: ""; position: absolute; left: -4px; right: -4px; top: 50%; height: 44px; transform: translateY(-50%); }
+}

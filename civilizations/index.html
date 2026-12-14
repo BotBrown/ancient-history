@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- pwa:start (tools/pwa_head.py) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/icons/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ancient History">
+  <meta name="theme-color" content="#05070D">
+  <!-- pwa:end -->
+  <title>Civilizations | Ancient History</title>
+  <meta name="description" content="All 32 civilizations on the site, from Sumer and Egypt to the Inca, with their dates and regions.">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/theme.css">
+  <script src="../js/nav.js" defer></script>
+  <!-- pwa-assets:start (tools/pwa_head.py): safe areas, touch sizes, service worker -->
+  <link rel="stylesheet" href="../css/pwa.css">
+  <script src="../js/pwa.js" defer></script>
+  <!-- pwa-assets:end -->
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- SHARED HEADER: keep identical across pages (only relative paths differ) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-title" href="../index.html">
+        <!-- SLOT: site-logo (Landscaper). Decorative logo: use alt="" -->
+        <span class="site-title-text">Ancient History</span>
+      </a>
+      <details class="nav-toggle" open>
+        <summary>Menu</summary>
+        <nav class="site-nav" aria-label="Main">
+          <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../index.html#timeline">Timeline</a></li>
+          <li><a href="../civilizations/index.html" aria-current="page">Civilizations</a></li>
+          <li><a href="../eras/index.html">Eras</a></li>
+          <li><a href="../figures/index.html">Figures</a></li>
+          <li><a href="../timeline.html">Chronology</a></li>
+          <li><a href="../archive/index.html">Archive</a></li>
+          <li><a href="../sources.html">Sources</a></li>
+          <li><a href="../about.html">About</a></li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <ol>
+        <li><a href="../index.html">Home</a></li>
+        <li><span aria-current="page">Civilizations</span></li>
+      </ol>
+    </nav>
+    <div class="container">
+    <header class="page-header">
+      <h1>Civilizations</h1>
+      <p class="summary" data-slot="intro">Thirty-two civilizations, ordered by when each began. Each page has an overview, a gallery of artist’s reconstructions, music, documentaries and a source list.</p>
+    </header>
+
+    <!-- SLOT: card list. Copy one <li class="card"> per entry, linking to a page made from civilization-template.html. -->
+    <ul class="card-grid" role="list">
+      <li class="card">
+        <h2><a href="sumer.html">Sumer (Mesopotamia)</a></h2>
+        <p class="card-dates">c. 4500 – 1900 BCE (city-states c. 3500/3300–2004 BCE)</p>
+        <p>Southern Mesopotamia (southern Iraq), between the Tigris and Euphrates</p>
+      </li>
+      <li class="card">
+        <h2><a href="egypt.html">Ancient Egypt</a></h2>
+        <p class="card-dates">c. 3100 – 30 BCE (unification to Roman annexation)</p>
+        <p>Nile Valley and Delta, northeastern Africa</p>
+      </li>
+      <li class="card">
+        <h2><a href="minoan.html">Minoan Crete and Mycenaean Greece</a></h2>
+        <p class="card-dates">c. 3000 – 1100 BCE</p>
+        <p>Crete (Knossos and the other palaces) and Mycenaean Greece (the mainland palaces)</p>
+      </li>
+      <li class="card">
+        <h2><a href="caral-chavin.html">Caral and Chavín</a></h2>
+        <p class="card-dates">c. 3000 – 200 BCE</p>
+        <p>Central Peruvian coast (Supe and neighbouring valleys) and the highland site of Chavín de Huántar</p>
+      </li>
+      <li class="card">
+        <h2><a href="indus.html">Indus Valley (Harappan) Civilization</a></h2>
+        <p class="card-dates">c. 2600 – 1900 BCE (mature phase)</p>
+        <p>Indus River basin: Pakistan and northwestern India</p>
+      </li>
+      <li class="card">
+        <h2><a href="kerma.html">The Kingdom of Kerma</a></h2>
+        <p class="card-dates">c. 2500 – 1500 BCE</p>
+        <p>Upper Nubia around the Third Cataract (the town of Kerma)</p>
+      </li>
+      <li class="card">
+        <h2><a href="assyria.html">Assyria (māt Aššur)</a></h2>
+        <p class="card-dates">c. 2025 – 609 BCE</p>
+        <p>Northern Mesopotamia (Tigris around Ashur and Nineveh; later an empire from Egypt to Elam)</p>
+      </li>
+      <li class="card">
+        <h2><a href="maya.html">Maya Civilization</a></h2>
+        <p class="card-dates">c. 2000 BCE – 1697 CE (Preclassic c. 2000 BCE–250 CE; Classic 250–900; Postclassic 900–1697)</p>
+        <p>Yucatán Peninsula, southern Mexico, Guatemala, Belize, western Honduras, El Salvador</p>
+      </li>
+      <li class="card">
+        <h2><a href="babylon.html">Babylon (Bābili)</a></h2>
+        <p class="card-dates">c. 1894 – 539 BCE</p>
+        <p>Central Mesopotamia (the city of Babylon on a Euphrates branch, in modern Iraq)</p>
+      </li>
+      <li class="card">
+        <h2><a href="hittites.html">The Hittites (Ḫatti)</a></h2>
+        <p class="card-dates">c. 1650 – 1180 BCE</p>
+        <p>Central Anatolia (Hattusa) and, at its height, an empire in Anatolia and northern Syria</p>
+      </li>
+      <li class="card">
+        <h2><a href="ancient-china.html">Ancient China (Shang &amp; Zhou)</a></h2>
+        <p class="card-dates">c. 1600 – 221 BCE (Shang c. 1600–1046; Zhou 1046–256; unification under Qin 221)</p>
+        <p>North China Plain, Yellow River valley (Henan, Shandong, Shaanxi)</p>
+      </li>
+      <li class="card">
+        <h2><a href="olmec.html">Olmec Civilization</a></h2>
+        <p class="card-dates">c. 1200 – 400 BCE</p>
+        <p>Gulf Coast lowlands of Mexico (southern Veracruz &amp; Tabasco)</p>
+      </li>
+      <li class="card">
+        <h2><a href="phoenicia-carthage.html">Phoenicia and Carthage</a></h2>
+        <p class="card-dates">c. 1200 – 146 BCE</p>
+        <p>Levantine coast (Byblos, Sidon, Tyre) and the western Mediterranean (Carthage and its colonies)</p>
+      </li>
+      <li class="card">
+        <h2><a href="kush.html">Kingdom of Kush (Nubia)</a></h2>
+        <p class="card-dates">c. 1070 BCE – 350 CE (Napatan &amp; Meroitic kingdoms)</p>
+        <p>Middle Nile, northern Sudan (Napata, Meroe)</p>
+      </li>
+      <li class="card">
+        <h2><a href="ancient-greece.html">Ancient Greece</a></h2>
+        <p class="card-dates">c. 800 – 146 BCE (Archaic, Classical &amp; Hellenistic)</p>
+        <p>Greek mainland, Aegean islands, western Anatolia; colonies around Mediterranean &amp; Black Sea</p>
+      </li>
+      <li class="card">
+        <h2><a href="rome.html">Ancient Rome</a></h2>
+        <p class="card-dates">753 BCE – 476 CE (West); East (Byzantium) to 1453</p>
+        <p>Italy and the Mediterranean basin, western Europe, North Africa, Near East</p>
+      </li>
+      <li class="card">
+        <h2><a href="achaemenid-persia.html">Achaemenid Persian Empire</a></h2>
+        <p class="card-dates">550 – 330 BCE</p>
+        <p>Iranian plateau; from Anatolia and Egypt to Central Asia and the Indus</p>
+      </li>
+      <li class="card">
+        <h2><a href="maurya-gupta.html">Maurya and Gupta</a></h2>
+        <p class="card-dates">c. 322 BCE – 550 CE</p>
+        <p>South Asia: Magadha and the Ganges plain (Pataliputra), at times much of the subcontinent</p>
+      </li>
+      <li class="card">
+        <h2><a href="parthia-sasanian.html">Parthia and the Sasanians</a></h2>
+        <p class="card-dates">c. 247 BCE – 651 CE</p>
+        <p>Iran and Mesopotamia (Parthia, Hyrcania, later Ctesiphon), at times to the Caucasus and Central Asia</p>
+      </li>
+      <li class="card">
+        <h2><a href="han-china.html">Han China</a></h2>
+        <p class="card-dates">206 BCE – 220 CE</p>
+        <p>China: the Yellow River heartland, with capitals at Chang&#x27;an and later Luoyang, and a road west</p>
+      </li>
+      <li class="card">
+        <h2><a href="aksum.html">Kingdom of Aksum</a></h2>
+        <p class="card-dates">c. 100 – 940 CE</p>
+        <p>Northern Ethiopia &amp; Eritrea, Red Sea coast (and briefly Yemen)</p>
+      </li>
+      <li class="card">
+        <h2><a href="byzantium.html">Byzantium (the Eastern Roman Empire)</a></h2>
+        <p class="card-dates">330 – 1453 CE</p>
+        <p>Eastern Mediterranean, with the capital at Constantinople on the Bosporus</p>
+      </li>
+      <li class="card">
+        <h2><a href="islamic-caliphates.html">The Islamic Caliphates</a></h2>
+        <p class="card-dates">632 – 1258 CE</p>
+        <p>Arabia, then Syria (Damascus) and Iraq (Baghdad), at its widest from Iberia to Central Asia</p>
+      </li>
+      <li class="card">
+        <h2><a href="moors.html">The Moors (al-Andalus)</a></h2>
+        <p class="card-dates">711 – 1492 CE (Iberia)</p>
+        <p>Iberian Peninsula (Spain &amp; Portugal), linked to the Maghreb (Morocco, Algeria)</p>
+      </li>
+      <li class="card">
+        <h2><a href="norse.html">The Norse</a></h2>
+        <p class="card-dates">793 – 1066 CE</p>
+        <p>Scandinavia (Denmark, Norway, Sweden), with voyages to the British Isles, Iceland, Greenland and Vinland</p>
+      </li>
+      <li class="card">
+        <h2><a href="great-zimbabwe-swahili.html">Great Zimbabwe and the Swahili Coast</a></h2>
+        <p class="card-dates">c. 800 – 1500 CE</p>
+        <p>Southern African plateau (Mapungubwe, Great Zimbabwe) and the Swahili coast (Kilwa, Mombasa, Sofala)</p>
+      </li>
+      <li class="card">
+        <h2><a href="khmer.html">Khmer Empire (Angkor)</a></h2>
+        <p class="card-dates">802 – 1431 CE</p>
+        <p>Mainland Southeast Asia: Cambodia, parts of Thailand, Laos, Vietnam</p>
+      </li>
+      <li class="card">
+        <h2><a href="cahokia.html">Cahokia</a></h2>
+        <p class="card-dates">c. 1050 – 1350 CE</p>
+        <p>American Bottom, the Mississippi floodplain in present-day southwestern Illinois (opposite St. Louis)</p>
+      </li>
+      <li class="card">
+        <h2><a href="mongols.html">The Mongols</a></h2>
+        <p class="card-dates">1206 – 1368 CE</p>
+        <p>The eastern Eurasian steppe (Onon, Karakorum), then a trans-Eurasian empire and four khanates</p>
+      </li>
+      <li class="card">
+        <h2><a href="mali.html">Mali Empire</a></h2>
+        <p class="card-dates">c. 1235 – c. 1600 CE</p>
+        <p>West Africa: upper and middle Niger (Mali, Senegal, Guinea, Mauritania)</p>
+      </li>
+      <li class="card">
+        <h2><a href="aztec.html">Aztec (Mexica and the Triple Alliance)</a></h2>
+        <p class="card-dates">c. 1325 – 1521 CE</p>
+        <p>Valley of Mexico (Tenochtitlan on the salt lake) and a tribute empire in central Mexico</p>
+      </li>
+      <li class="card">
+        <h2><a href="inca.html">Inca Empire (Tawantinsuyu)</a></h2>
+        <p class="card-dates">c. 1438 – 1533 CE (imperial); Cusco kingdom from c. 1200</p>
+        <p>Andes of South America, from Ecuador to central Chile (capital Cusco, Peru)</p>
+      </li>
+    </ul>
+    </div>
+  </main>
+
+  <!-- SHARED FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Ancient History: 32 civilizations, verified sources, no encyclopedia-site citations. Plain static pages that work offline.</p>
+      <p><a href="../about.html">About this site</a> · <a href="../sources.html">Sources</a></p>
+    </div>
+  </footer>
+</body>
+</html>

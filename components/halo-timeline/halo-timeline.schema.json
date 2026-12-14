@@ -1,0 +1,576 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Halo Timeline data",
+  "type": "object",
+  "required": [
+    "items"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "placeholder": {
+          "type": "boolean",
+          "description": "true while the data is fake"
+        },
+        "domain": {
+          "type": "object",
+          "required": [
+            "start",
+            "end"
+          ],
+          "description": "Full time range of the arc. Years as integers, BCE negative (-3000 = 3000 BCE). If omitted, derived from items.",
+          "properties": {
+            "start": {
+              "type": "number"
+            },
+            "end": {
+              "type": "number"
+            },
+            "outerStart": {
+              "type": "integer",
+              "description": "Earliest date in the wider (disputed) range; drawn as a dashed extension"
+            },
+            "outerEnd": {
+              "type": "integer",
+              "description": "Latest date in the wider range"
+            },
+            "outerNote": {
+              "type": "string"
+            },
+            "locations": {
+              "type": "array",
+              "description": "Map pins; first (or primary:true) is where the globe turns",
+              "items": {
+                "type": "object",
+                "required": [
+                  "lat",
+                  "lon"
+                ],
+                "properties": {
+                  "lat": {
+                    "type": "number"
+                  },
+                  "lon": {
+                    "type": "number"
+                  },
+                  "label": {
+                    "type": "string"
+                  },
+                  "primary": {
+                    "type": "boolean"
+                  },
+                  "approx": {
+                    "type": "boolean",
+                    "description": "true = coordinates approximate; the gazetteer could not source this place's period name (shown as 'approx.')"
+                  }
+                }
+              }
+            },
+            "milestones": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "year",
+                  "title",
+                  "category"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "year": {
+                    "type": "integer"
+                  },
+                  "endYear": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string"
+                  },
+                  "category": {
+                    "enum": [
+                      "conquest",
+                      "ruler",
+                      "building",
+                      "trade",
+                      "tech",
+                      "religion",
+                      "culture",
+                      "collapse"
+                    ]
+                  },
+                  "eraId": {
+                    "type": "string"
+                  },
+                  "approx": {
+                    "type": "boolean"
+                  },
+                  "sourceIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "placeholder": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            },
+            "quotes": {
+              "type": "array",
+              "description": "Story pop-up shows the first 3",
+              "items": {
+                "type": "object",
+                "required": [
+                  "text",
+                  "author",
+                  "source"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "author": {
+                    "type": "string"
+                  },
+                  "source": {
+                    "type": "string"
+                  },
+                  "year": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "sourceId": {
+                    "type": "string"
+                  },
+                  "tag": {
+                    "enum": [
+                      "P",
+                      "O",
+                      "M"
+                    ]
+                  },
+                  "verified": {
+                    "type": "boolean"
+                  },
+                  "placeholder": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            },
+            "blurb": {
+              "type": "string"
+            },
+            "tagline": {
+              "type": "string"
+            },
+            "detailSources": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "era": {
+          "type": "object",
+          "description": "Labels for negative / positive years",
+          "properties": {
+            "before": {
+              "type": "string",
+              "default": "BCE"
+            },
+            "after": {
+              "type": "string",
+              "default": "CE"
+            }
+          }
+        },
+        "scale": {
+          "$ref": "#/$defs/scale"
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    }
+  },
+  "$defs": {
+    "item": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "start",
+        "end"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "shortName": {
+          "type": "string",
+          "description": "Used on the arc when the full name does not fit"
+        },
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Deeper page slug; default url = civilizations/<slug>.html"
+        },
+        "start": {
+          "type": "number",
+          "description": "Year, BCE negative"
+        },
+        "end": {
+          "type": "number",
+          "description": "Year, BCE negative; >= start"
+        },
+        "startApprox": {
+          "type": "boolean",
+          "default": false
+        },
+        "endApprox": {
+          "type": "boolean",
+          "default": false
+        },
+        "uncertaintyLabel": {
+          "type": "string",
+          "description": "Human-readable note on date uncertainty"
+        },
+        "dateLabel": {
+          "type": "string",
+          "description": "Overrides the generated date text, e.g. 'c. 3000 - 1800 BCE'"
+        },
+        "region": {
+          "type": "string"
+        },
+        "lane": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Optional lane hint (0 = innermost); honoured if free"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^c[1-8]$",
+          "description": "Color token -> CSS var --ht-color-N"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "description": "Deeper page, relative to the host page"
+        },
+        "location": {
+          "type": "object",
+          "description": "Rough map center for the globe pin",
+          "properties": {
+            "lat": {
+              "type": "number",
+              "minimum": -90,
+              "maximum": 90
+            },
+            "lon": {
+              "type": "number",
+              "minimum": -180,
+              "maximum": 180
+            },
+            "label": {
+              "type": "string"
+            }
+          }
+        },
+        "colorHex": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Researcher's suggested span tint; themes decide how strongly to use it (--ht-item-opacity)"
+        },
+        "priority": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "1-3 for deep-dive civilizations"
+        },
+        "overlaps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "title"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "Stable anchor id for sources.html, e.g. src-moors-1"
+              },
+              "title": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "minDisplayPx": {
+          "type": "number",
+          "description": "Minimum on-screen arc length in px for very short spans (rendered widened around their center; real dates still shown)"
+        },
+        "phases": {
+          "type": "array",
+          "description": "Optional sub-bands drawn inside the span",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "start",
+              "end"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "start": {
+                "type": "number"
+              },
+              "end": {
+                "type": "number"
+              },
+              "startApprox": {
+                "type": "boolean"
+              },
+              "endApprox": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "resources": {
+          "type": "array",
+          "description": "Flexible per-civ resource list (game-style display TBD)",
+          "items": {
+            "$ref": "#/$defs/resource"
+          }
+        },
+        "progression": {
+          "type": "array",
+          "description": "How resources/products changed over time",
+          "items": {
+            "$ref": "#/$defs/progressionStep"
+          }
+        }
+      }
+    },
+    "scale": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "linear",
+            "piecewise",
+            "log"
+          ]
+        },
+        "breaks": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "description": "piecewise: ascending years incl. domain ends"
+        },
+        "weights": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "description": "piecewise: relative arc share per segment (breaks.length - 1 values)"
+        },
+        "present": {
+          "type": "number",
+          "description": "log: reference year (default domain end)"
+        },
+        "k": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "log: softening constant in years (default 500); larger = closer to linear"
+        }
+      }
+    },
+    "resource": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "role"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "category": {
+          "type": "string",
+          "description": "free text, e.g. crop, livestock, textile, metal, luxury"
+        },
+        "role": {
+          "enum": [
+            "farmed",
+            "made",
+            "sold",
+            "bought"
+          ]
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "farmed",
+              "made",
+              "sold",
+              "bought"
+            ]
+          },
+          "description": "use when one resource has several roles"
+        },
+        "icon": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "icon slot: path or token, supplied by the designer"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "sourceIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "tradePartners": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "ids of other civilizations"
+        }
+      },
+      "additionalProperties": true
+    },
+    "progressionStep": {
+      "type": "object",
+      "required": [
+        "id",
+        "label"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string",
+          "description": "era or phase name"
+        },
+        "phaseId": {
+          "type": "string",
+          "description": "optional link to phases[].id"
+        },
+        "start": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "end": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "changes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "resourceId",
+              "change"
+            ],
+            "properties": {
+              "resourceId": {
+                "type": "string"
+              },
+              "change": {
+                "enum": [
+                  "introduced",
+                  "expanded",
+                  "declined",
+                  "ended",
+                  "transformed",
+                  "traded"
+                ],
+                "description": "extendable"
+              },
+              "notes": {
+                "type": "string"
+              },
+              "sourceIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

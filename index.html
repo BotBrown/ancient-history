@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- pwa:start (tools/pwa_head.py) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="assets/icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="assets/icons/favicon-16.png" sizes="16x16" type="image/png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ancient History">
+  <meta name="theme-color" content="#05070D">
+  <!-- pwa:end -->
+  <title>Ancient History | A timeline of civilizations</title>
+  <meta name="description" content="Interactive halo timeline of 32 civilizations, 4500 BCE to 1700 CE, with a rotating Earth showing where each one lived.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="components/halo-timeline/halo-timeline.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <!-- Classic scripts only (no fetch, no modules) so the page works when index.html is double-clicked (file://). -->
+  <script src="components/halo-timeline/data/civilizations.js" defer></script>
+  <script src="components/halo-timeline/data/earth-110m.js" defer></script>
+  <!-- territory:start --><script src="data/territory/territory.js" defer></script><!-- territory:end -->
+  <script src="components/halo-timeline/halo-globe.js" defer></script>
+  <script src="components/halo-timeline/halo-timeline.js" defer></script>
+  <script src="js/civ-theme.js" defer></script>
+  <script src="js/nav.js" defer></script>
+  <!-- pwa-assets:start (tools/pwa_head.py): safe areas, touch sizes, service worker -->
+  <link rel="stylesheet" href="css/pwa.css">
+  <script src="js/pwa.js" defer></script>
+  <!-- pwa-assets:end -->
+</head>
+<body class="page-home">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- SHARED HEADER: keep identical across pages (only relative paths differ) -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-title" href="index.html">
+        <!-- SLOT: site-logo (Landscaper). Decorative logo: use alt="" -->
+        <span class="site-title-text">Ancient History</span>
+      </a>
+      <details class="nav-toggle" open>
+        <summary>Menu</summary>
+        <nav class="site-nav" aria-label="Main">
+          <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="index.html#timeline">Timeline</a></li>
+          <li><a href="civilizations/index.html">Civilizations</a></li>
+          <li><a href="eras/index.html">Eras</a></li>
+          <li><a href="figures/index.html">Figures</a></li>
+          <li><a href="timeline.html">Chronology</a></li>
+          <li><a href="archive/index.html">Archive</a></li>
+          <li><a href="sources.html">Sources</a></li>
+          <li><a href="about.html">About</a></li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </header>
+  <!-- v0.2.5: collapse the phone menu before first paint (js/nav.js does the same after load); the timeline now sits
+       right under the header, so a late collapse would shift the whole showcase. No JS: the menu simply stays open. -->
+  <script>(function(){var n=document.querySelector('.nav-toggle');if(n&&window.matchMedia&&!matchMedia('(min-width: 48em)').matches)n.open=false;})();</script>
+
+  <main id="main" tabindex="-1">
+    <a class="skip-link skip-link-inline" href="#intro">Skip past the timeline</a>
+    <!-- v0.2.5: the world timeline showcase (halo + globe) comes first; the title and the table of contents follow directly below. -->
+    <section class="home-showcase" aria-label="World timeline and globe">
+      <div id="timeline" class="halo-timeline" data-halo-timeline data-global="HALO_DATA"
+           data-globe="components/halo-timeline/data/earth-110m.json"
+           data-label="Timeline of civilizations, 4500 BCE to 1700 CE">
+        <div class="ht-fallback">
+          <p>Civilizations on the timeline (the interactive version needs JavaScript):</p>
+          <!-- halo-timeline:fallback:start -->
+        <ol>
+          <li><a href="civilizations/sumer.html">Sumer (Mesopotamia)</a> <span class="ht-list-dates">c. 4500 – 1900 BCE (city-states c. 3500/3300–2004 BCE)</span></li>
+          <li><a href="civilizations/egypt.html">Ancient Egypt</a> <span class="ht-list-dates">c. 3100 – 30 BCE (unification to Roman annexation)</span></li>
+          <li><a href="civilizations/minoan.html">Minoan Crete and Mycenaean Greece</a> <span class="ht-list-dates">c. 3000 – 1100 BCE</span></li>
+          <li><a href="civilizations/caral-chavin.html">Caral and Chavín</a> <span class="ht-list-dates">c. 3000 – 200 BCE</span></li>
+          <li><a href="civilizations/indus.html">Indus Valley (Harappan) Civilization</a> <span class="ht-list-dates">c. 2600 – 1900 BCE (mature phase)</span></li>
+          <li><a href="civilizations/kerma.html">The Kingdom of Kerma</a> <span class="ht-list-dates">c. 2500 – 1500 BCE</span></li>
+          <li><a href="civilizations/assyria.html">Assyria (māt Aššur)</a> <span class="ht-list-dates">c. 2025 – 609 BCE</span></li>
+          <li><a href="civilizations/maya.html">Maya Civilization</a> <span class="ht-list-dates">c. 2000 BCE – 1697 CE (Preclassic c. 2000 BCE–250 CE; Classic 250–900; Postclassic 900–1697)</span></li>
+          <li><a href="civilizations/babylon.html">Babylon (Bābili)</a> <span class="ht-list-dates">c. 1894 – 539 BCE</span></li>
+          <li><a href="civilizations/hittites.html">The Hittites (Ḫatti)</a> <span class="ht-list-dates">c. 1650 – 1180 BCE</span></li>
+          <li><a href="civilizations/ancient-china.html">Ancient China (Shang &amp; Zhou)</a> <span class="ht-list-dates">c. 1600 – 221 BCE (Shang c. 1600–1046; Zhou 1046–256; unification under Qin 221)</span></li>
+          <li><a href="civilizations/olmec.html">Olmec Civilization</a> <span class="ht-list-dates">c. 1200 – 400 BCE</span></li>
+          <li><a href="civilizations/phoenicia-carthage.html">Phoenicia and Carthage</a> <span class="ht-list-dates">c. 1200 – 146 BCE</span></li>
+          <li><a href="civilizations/kush.html">Kingdom of Kush (Nubia)</a> <span class="ht-list-dates">c. 1070 BCE – 350 CE (Napatan &amp; Meroitic kingdoms)</span></li>
+          <li><a href="civilizations/ancient-greece.html">Ancient Greece</a> <span class="ht-list-dates">c. 800 – 146 BCE (Archaic, Classical &amp; Hellenistic)</span></li>
+          <li><a href="civilizations/rome.html">Ancient Rome</a> <span class="ht-list-dates">753 BCE – 476 CE (West); East (Byzantium) to 1453</span></li>
+          <li><a href="civilizations/achaemenid-persia.html">Achaemenid Persian Empire</a> <span class="ht-list-dates">550 – 330 BCE</span></li>
+          <li><a href="civilizations/maurya-gupta.html">Maurya and Gupta</a> <span class="ht-list-dates">c. 322 BCE – 550 CE</span></li>
+          <li><a href="civilizations/parthia-sasanian.html">Parthia and the Sasanians</a> <span class="ht-list-dates">c. 247 BCE – 651 CE</span></li>
+          <li><a href="civilizations/han-china.html">Han China</a> <span class="ht-list-dates">206 BCE – 220 CE</span></li>
+          <li><a href="civilizations/aksum.html">Kingdom of Aksum</a> <span class="ht-list-dates">c. 100 – 940 CE</span></li>
+          <li><a href="civilizations/byzantium.html">Byzantium (the Eastern Roman Empire)</a> <span class="ht-list-dates">330 – 1453 CE</span></li>
+          <li><a href="civilizations/islamic-caliphates.html">The Islamic Caliphates</a> <span class="ht-list-dates">632 – 1258 CE</span></li>
+          <li><a href="civilizations/moors.html">The Moors (al-Andalus)</a> <span class="ht-list-dates">711 – 1492 CE (Iberia)</span></li>
+          <li><a href="civilizations/norse.html">The Norse</a> <span class="ht-list-dates">793 – 1066 CE</span></li>
+          <li><a href="civilizations/great-zimbabwe-swahili.html">Great Zimbabwe and the Swahili Coast</a> <span class="ht-list-dates">c. 800 – 1500 CE</span></li>
+          <li><a href="civilizations/khmer.html">Khmer Empire (Angkor)</a> <span class="ht-list-dates">802 – 1431 CE</span></li>
+          <li><a href="civilizations/cahokia.html">Cahokia</a> <span class="ht-list-dates">c. 1050 – 1350 CE</span></li>
+          <li><a href="civilizations/mongols.html">The Mongols</a> <span class="ht-list-dates">1206 – 1368 CE</span></li>
+          <li><a href="civilizations/mali.html">Mali Empire</a> <span class="ht-list-dates">c. 1235 – c. 1600 CE</span></li>
+          <li><a href="civilizations/aztec.html">Aztec (Mexica and the Triple Alliance)</a> <span class="ht-list-dates">c. 1325 – 1521 CE</span></li>
+          <li><a href="civilizations/inca.html">Inca Empire (Tawantinsuyu)</a> <span class="ht-list-dates">c. 1438 – 1533 CE (imperial); Cusco kingdom from c. 1200</span></li>
+        </ol>
+        <!-- halo-timeline:fallback:end -->
+        </div>
+      </div>
+      <div class="container container-narrow home-options">
+        <details>
+          <summary>Display options</summary>
+          <p><label for="scale-select">Time scale:</label>
+            <select id="scale-select">
+              <option value="linear">Linear (to scale)</option>
+              <option value="piecewise">Piecewise (more room after 1000 BCE)</option>
+              <option value="log">Logarithmic (recent history wider)</option>
+            </select></p>
+        </details>
+      </div>
+    </section>
+
+    <section id="intro" class="home-hero" aria-labelledby="hero-title" tabindex="-1">
+      <p class="home-kicker">Folio I · 4500 BCE – 1700 CE</p>
+      <!-- Provisional headline from Landshaper's Style C mockup; replace when the site copy is final. -->
+      <h1 id="hero-title">A History Written <em>in Light</em></h1>
+      <p class="home-sub">Choose a civilization on the halo above. The Earth turns to show where it lived.</p>
+    </section>
+
+    <div class="container">
+      <section aria-labelledby="explore-heading">
+        <h2 id="explore-heading">Explore</h2>
+        <ul class="card-grid" role="list">
+          <li class="card"><h3><a href="civilizations/index.html">Civilizations</a></h3><p>All 32 civilizations, from Sumer to the Inca, each with its story, gallery, music and sources.</p></li>
+          <li class="card"><h3><a href="eras/index.html">Eras</a></h3><p>Seven eras that group the civilizations, from the first Bronze Age cities to the eve of European contact.</p></li>
+          <li class="card"><h3><a href="figures/index.html">Figures</a></h3><p>Rulers, thinkers and voyagers from across the ancient and medieval world.</p></li>
+          <li class="card"><h3><a href="timeline.html">Chronology</a></h3><p>Every dated milestone in one list, grouped by era and by civilization, with its sources.</p></li>
+        </ul>
+      </section>
+    </div>
+    <script>
+      // wire the scale selector and ?select=<id> / #civ-<id> deep links once the timeline is ready
+      function onReady(tl) {
+        var sel = document.getElementById('scale-select');
+        var presets = { linear: { type: 'linear' },
+          piecewise: { type: 'piecewise', breaks: [-4500, -1000, 1700], weights: [1, 1.4] },
+          log: { type: 'log', k: 1500 } };
+        sel.addEventListener('change', function () { tl.setScale(presets[sel.value]); });
+        var m = /[?&]select=([\w-]+)/.exec(location.search) || /#civ-([\w-]+)/.exec(location.hash);
+        if (m) tl.select(m[1]);
+      }
+      var root = document.getElementById('timeline');
+      if (root && root.haloTimeline) onReady(root.haloTimeline);
+      else document.addEventListener('halo-timeline:ready', function (e) { onReady(e.detail.timeline); });
+    </script>
+  </main>
+
+  <!-- SHARED FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Ancient History: 32 civilizations, verified sources, no encyclopedia-site citations. Plain static pages that work offline.</p>
+      <p><a href="about.html">About this site</a> · <a href="sources.html">Sources</a></p>
+    </div>
+  </footer>
+</body>
+</html>
