@@ -46,3 +46,5 @@ Portable, dependency-free curved timeline with an optional rotating night-Earth.
 - **Territory chip.** `.ht-terr-chip` ("Approximate borders", `aria-hidden`; the caption carries the text for screen readers) sits on the globe stage whenever a shape is drawn (`globe.chip`).
 - **Confidence.** `.ht-terr-conf[data-level]` reads "Confidence: <level>" in the caption and in the milestone card; low gets a dashed outline, not just a colour.
 - **Pin label placement.** `draw()` collects place-label boxes in `globe.placeBoxes`. The pin label tries several anchors and takes the lowest score: never over the chip, then never over a secondary pin, then stay in bounds, then the least overlap with place labels.
+
+- **v0.7 face-on halo.** The halo is a true circle concentric with the globe (no ellipse; --ht-ellipse is ignored). halo-timeline.js derives the ring from the globe (centre, radius and the zoom slider/pinch/wheel) and re-lays out on stage resize, window resize, orientation change and every globe zoom step. New tokens: --ht-globe-r-w (globe radius / stage width, 0 = fit the width) and --ht-globe-edge.

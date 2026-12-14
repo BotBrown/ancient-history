@@ -72,13 +72,14 @@
   // --hg-globe-scale, default 0.70 = the reference: R ~ 0.7 x width, so the horizon spans the full width and meets
   // the stage sides near the bottom). This replaces round 1's 'cap at 88% of the visible height' small ball.
   // Portrait phones and the wrapping halo (.is-wrap, the globe inside the inner lane) keep the timeline's geometry.
-  P.setGeometry = function (W, H, cx, cy, R) {
+  P.setGeometry = function (W, H, cx, cy, R, exact) {
     var root = this.root(), st = getComputedStyle(root || this.host), scale = parseFloat(st.getPropertyValue('--hg-globe-scale'));
     if (!(scale > 0.2 && scale <= 3)) scale = 0.70;
     this.wrap = !!(root && root.classList.contains('is-wrap'));
     R = Math.max(40, R);
     var top = cy - R;
-    if (!this.wrap && W > H * 1.15) { var R2 = Math.max(R, W * scale); cy = top + R2; R = R2; }
+    this.exact = !!exact;   // v0.7: the timeline passes the final (zoomed) disc and re-calls this on every zoom step
+    if (!exact && !this.wrap && W > H * 1.15) { var R2 = Math.max(R, W * scale); cy = top + R2; R = R2; }
     this.W = W; this.H = H; this.cx = cx; this.cy0 = cy; this.R0 = R;
     var dpr = Math.min(global.devicePixelRatio || 1, 2);
     this.canvas.width = Math.round(W * dpr); this.canvas.height = Math.round(H * dpr);
@@ -100,12 +101,13 @@
   // outlines all go through proj()/v3() with the live R/cy, so they stay aligned at any zoom.
   P.applyZoom = function () {
     if (this.R0 == null) return;
-    var z = this.zoom || 1;
+    var z = this.exact ? 1 : (this.zoom || 1);
     this.R = this.R0 * z; this.cy = this.visY + (this.cy0 - this.visY) * z;
   };
   P.setZoom = function (z) {
     z = clamp(+z || 1, ZMIN, ZMAX);
     this.zoom = z; this.applyZoom(); this.syncZoomUi(); this.draw();
+    if (this.onZoom) this.onZoom(z);
   };
   P.getZoom = function () { return this.zoom; };
   // Zoom pill: bottom-right of the stage (CSS default) on wide stages; centred in the free strip under the lanes
@@ -784,7 +786,7 @@
       if (self.anim) {
         var a = self.anim, k = Math.min(1, (now - a.t0) / a.dur), e = ease(k);
         self.lam = ((a.l0 + a.dl * e + 540) % 360) - 180; self.phi = a.p0 + a.dp * e;
-        if (a.dz) { self.zoom = clamp(a.z0 + a.dz * e, ZMIN, ZMAX); self.applyZoom(); self.syncZoomUi(); }
+        if (a.dz) { self.zoom = clamp(a.z0 + a.dz * e, ZMIN, ZMAX); self.applyZoom(); self.syncZoomUi(); if (self.onZoom) self.onZoom(self.zoom); }
         need = true;
         if (k >= 1) self.anim = null;
       } else if (self.inertia) {

@@ -372,80 +372,95 @@
   };
 
   /* ---------- geometry ---------- */
-  P.layout = function () {
-    var st = getComputedStyle(this.root), W = this.stage.clientWidth || 800, self = this;
-    var pitch0 = num(st, '--ht-lane-pitch', 30), band0 = num(st, '--ht-band-width', 14), pitch = pitch0, band = band0;
+  // v0.7 (face-on halo): the halo is a TRUE CIRCLE concentric with the globe, seen face-on (90 deg), instead of the
+  // old flattened ellipse (--ht-ellipse .71 ~ a 45 deg tilt). The globe is the source of truth: its centre (cx, cy) and
+  // radius R (including the globe zoom slider / pinch / wheel) fix the ring, whose innermost lane sits a constant gap
+  // outside the limb. layout() re-runs on every stage resize, orientation change and globe zoom step.
+  P.layout = function (zoomOnly) {
+    if (this.inLayout) return; this.inLayout = true;
+    try {
+      var st = getComputedStyle(this.root), W = this.stage.clientWidth || 800;
+      if (!this.laidOut) { this.w = clamp(num(st, '--ht-window', 1), 0.05, 1.2); this.u0 = (1 - this.w) / 2; this.laidOut = true; }
+      var z = this.globe && this.globe.getZoom ? this.globe.getZoom() : 1;
+      // The stage height (and the wrap / strip layout) is fixed by the zoom-1 globe, so zooming never moves the page.
+      // zoomOnly (a globe zoom step): the stage did not change, so reuse the zoom-1 stage height / wrap state
+      var cached = zoomOnly && this.baseFit && this.baseFit.W === W, base = cached ? this.baseFit : (this.baseFit = this.fitRing(st, W, 1));
+      base.W = W;
+      if (cached || Math.abs(z - 1) > 1e-6) this.fitRing(st, W, z);
+      var H = base.H, pitch = this.pitch;
+      this.wrap = base.wrap; this.bottomSlot = base.slot; this.bottomStrip = base.strip;
+      this.root.classList.toggle('is-compact', this.compact);
+      this.root.style.setProperty('--ht-eff-pitch', this.pitch.toFixed(2));
+      this.root.style.setProperty('--ht-eff-band', this.band.toFixed(2));
+      this.root.classList.toggle('is-wrap', this.wrap);
+      this.root.classList.toggle('has-strip', this.bottomStrip > 0);
+      this.root.style.setProperty('--ht-eff-bottom-slot', this.bottomSlot + 'px');
+      this.root.style.setProperty('--ht-eff-bottom-strip', this.bottomStrip + 'px');
+      this.H = H;
+      this.svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      this.svg.setAttribute('width', W); this.svg.setAttribute('height', H);
+      this.stage.style.height = H + 'px';
+      if (this.globe) { try { this.globe.setGeometry(W, H - this.bottomStrip, this.cx, this.ballCy, this.Rball, true); } catch (err) { this.globeError(err); this.globe = null; } }
+      this.spokes = num(st, '--ht-spokes', 1) > 0;
+      this.drawGuides();
+      this.render();
+    } finally { this.inLayout = false; }
+  };
+
+  // Fits the lanes around a globe of radius R(z) = R(1) x z and returns the stage height / wrap state for that globe.
+  // Sets this.{W,k,D,theta,pitch,band,compact,Rin,Rout,Raxis,cx,cy,Rball,ballCy,arcMid}.
+  P.fitRing = function (st, W, z) {
+    var self = this;
+    var pitch0 = num(st, '--ht-lane-pitch', 30), band0 = num(st, '--ht-band-width', 14);
     var maxLanes = num(st, '--ht-max-lanes', 99), minPitch = num(st, '--ht-min-lane-pitch', 16);
-    // ry/rx of the outer ring (1 = circle; mockup 470/660). v0.2.5: > 1 allowed (a taller-than-wide halo for portrait screens).
-    this.k = clamp(num(st, '--ht-ellipse', 0.71), 0.3, 1.6);
-    var top = num(st, '--ht-top-pad', 34);
-    // Earth reveal (px of globe shown below its top): the fixed --ht-earth-reveal, or (landscape) a fraction of the
-    // stage width (--ht-earth-reveal-w, 0.23 -> ~295px at 1280, ~440 at 1920, ~550 at 2400), whichever is larger.
+    var top = num(st, '--ht-top-pad', 34), gap = num(st, '--ht-earth-gap', 26), margin = num(st, '--ht-side-margin', 28);
+    // Earth reveal (px of globe shown below its top): the fixed --ht-earth-reveal, or (landscape) a fraction of the stage width.
     var reveal = Math.max(num(st, '--ht-earth-reveal', 200), num(st, '--ht-earth-reveal-w', 0) * W), minPx = num(st, '--ht-min-span-px', 44);
-    if (!this.laidOut) { this.w = clamp(num(st, '--ht-window', 1), 0.05, 1.2); this.u0 = (1 - this.w) / 2; this.laidOut = true; }
     this.msDensity = num(st, '--ht-ms-min-gap-px', 70);
-    this.W = W; this.pitch = pitch; this.band = band; this.minPx = minPx; this.D = 0;
-    // v0.2.5: sweeps past 90 deg let the halo wrap down around the globe (portrait); capped at 125 deg.
-    this.theta = clamp(num(st, '--ht-sweep-deg', 74), 10, 125) * Math.PI / 180;
-    var minRin = num(st, '--ht-min-inner-radius', 160), margin = num(st, '--ht-side-margin', 28);
-    // Radius: as large as fits the sweep inside the width, but never so small that the lanes collapse.
-    var fitAxis = (W / 2 - margin) / Math.sin(Math.min(this.theta, Math.PI / 2));
-    // Lanes are concentric ellipses with a constant offset: rx = r, ry = r - D (as in the mockup),
-    // so the lane pitch is the same at the top and at the sides.
-    var geom = function (lanes) {
-      var Raxis = Math.max(fitAxis, minRin + (lanes - 1) * self.pitch + self.pitch / 2 + 6);
-      var Rout = Raxis - self.pitch / 2 - 6, Rin = Rout - (lanes - 1) * self.pitch;
-      self.D = Math.min(Raxis * (1 - self.k), Math.max(0, Rin - self.pitch) * 0.7);
-      return { Raxis: Raxis, Rout: Rout, Rin: Rin };
+    this.W = W; this.pitch = pitch0; this.band = band0; this.minPx = minPx;
+    this.k = 1; this.D = 0;                     // face-on: circle, no vertical squash
+    var cssTheta = clamp(num(st, '--ht-sweep-deg', 74), 10, 125) * Math.PI / 180;
+    var wrapMode = cssTheta > Math.PI / 2;     // portrait tablets: the whole Earth inside the ring
+    var rw = num(st, '--ht-globe-r-w', 0.70), edge = num(st, '--ht-globe-edge', 27);
+    var avail = Math.max(60, W / 2 - margin);   // half-width the ring may use
+    var ringFor = function (R) { var Rin = R + gap + self.pitch / 2, Rout = Rin + (self.laneCount - 1) * self.pitch; return { Rin: Rin, Rout: Rout, Raxis: Rout + self.pitch / 2 + 6 }; };
+    // globe radius at zoom 1 for the current lane geometry
+    var ball1 = function () {
+      if (wrapMode) return Math.max(60, avail - (self.laneCount - 1) * self.pitch - self.pitch - 6 - gap);
+      if (rw > 0) return Math.max(60, W * rw);
+      return Math.max(60, W / 2 - edge);
     };
-    var g = geom(this.laneCount || 4);
-    for (var pass = 0; pass < 3; pass++) {
+    var ballR = function () { return Math.max(40, ball1() * z); };
+    var thetaFor = function (Raxis) { var q = avail / Raxis; return q >= 0.9999 ? cssTheta : Math.min(cssTheta, Math.asin(clamp(q, 0.2, 1))); };
+    this.theta = cssTheta;
+    this.laneCount = 4;   // always start from the same state, so a given (width, zoom) gives the same ring however it was reached
+    var g;
+    for (var pass = 0, prevL = -1, prevP = -1; pass < 6; pass++) {   // until lanes / pitch settle (same result from any start state)
+      g = ringFor(ballR()); this.theta = thetaFor(g.Raxis);
       this.computeLanes(g.Rin);
+      if (this.laneCount === prevL && this.pitch === prevP) break;
+      prevL = this.laneCount; prevP = this.pitch;
       // phone lane collapsing: too many lanes -> squeeze the pitch (selected lane is emphasised in CSS)
       var compact = this.laneCount > maxLanes;
       this.pitch = compact ? Math.max(minPitch, pitch0 * maxLanes / this.laneCount) : pitch0;
       this.band = compact ? Math.max(4, band0 * this.pitch / pitch0) : band0;
-      g = geom(this.laneCount);
     }
-    this.compact = this.laneCount > maxLanes; pitch = this.pitch;
-    // v0.2.5 (--ht-fit-sweep: 1): when the lanes force the ring wider than the stage, shrink the sweep so the whole
-    // time window (and its date ticks) stays on screen instead of running off the sides.
-    if (num(st, '--ht-fit-sweep', 0) > 0 && g.Raxis * Math.sin(Math.min(this.theta, Math.PI / 2)) > W / 2 - margin)
-      { this.theta = Math.asin(clamp((W / 2 - margin) / g.Raxis, 0.2, 1)); this.computeLanes(g.Rin); g = geom(this.laneCount); }
-    this.spokes = num(st, '--ht-spokes', 1) > 0;
-    this.root.classList.toggle('is-compact', this.compact);
-    this.root.style.setProperty('--ht-eff-pitch', this.pitch.toFixed(2));
-    this.root.style.setProperty('--ht-eff-band', this.band.toFixed(2));
+    this.compact = this.laneCount > maxLanes;
+    g = ringFor(ballR()); this.theta = thetaFor(g.Raxis); this.computeLanes(g.Rin);
+    var R = ballR(), pitch = this.pitch;
     this.Rin = g.Rin; this.Rout = g.Rout; this.Raxis = g.Raxis; this.cx = W / 2;
-    this.cy = top + (g.Raxis - this.D) + 26;   // room for tick labels above the engraved ring
+    this.cy = top + g.Raxis + 26;               // ring centre = globe centre; room for tick labels above the engraved ring
     this.arcMid = this.alen((this.Rin + this.Rout) / 2, -this.theta, this.theta);
-    // Earth: a wide ball whose top sits just inside the innermost lane
-    var rxIn = this.Rin, ryIn = this.Rin - this.D, ballTop = this.cy - ryIn + pitch / 2 + num(st, '--ht-earth-gap', 26);
-    this.Rball = Math.max(60, Math.min(rxIn * rxIn / Math.max(1, ryIn) * 0.8, W * 0.62, rxIn * 1.4));
-    // v0.2.5: a halo that wraps past 90 deg holds the whole Earth: the ball fits inside the innermost lane.
-    if (this.theta > Math.PI / 2) this.Rball = Math.max(60, Math.min(this.Rball, rxIn - pitch / 2 - num(st, '--ht-earth-gap', 26) * 0.6));
-    this.ballCy = ballTop + this.Rball;
-    var H = Math.round(ballTop + Math.max(reveal, num(st, '--ht-earth-reveal-frac', 0) * 2 * this.Rball));
+    this.Rball = R; this.ballCy = this.cy;
+    var ballTop = this.cy - R;
+    var H = Math.round(ballTop + Math.max(reveal, num(st, '--ht-earth-reveal-frac', 0) * 2 * R));
     var endA = Math.min(this.theta, this.visA(this.Raxis, 0));
-    H = Math.max(H, Math.round(this.cy - (this.Raxis - this.D) * Math.cos(endA) + (endA > Math.PI / 2 ? 34 : 24)));
-    // v0.2.5: wrapping halo (sweep > 90 deg): a free strip under the lane ends for stage controls (the globe zoom
-    // slider); exposed as .is-wrap + --ht-eff-bottom-slot so other components can park there.
-    this.wrap = this.theta > Math.PI / 2; this.bottomSlot = this.wrap ? num(st, '--ht-bottom-slot', 0) : 0;
-    // Phones (no wrap): an optional strip BELOW the globe (--ht-bottom-strip) holds the globe zoom pill, so it
-    // never sits on the Earth. The globe is given the stage height minus the strip (see setGeometry below).
-    this.bottomStrip = this.wrap ? 0 : num(st, '--ht-bottom-strip', 0);
-    H += this.bottomSlot + this.bottomStrip;
-    this.root.classList.toggle('is-wrap', this.wrap);
-    this.root.classList.toggle('has-strip', this.bottomStrip > 0);
-    this.root.style.setProperty('--ht-eff-bottom-slot', this.bottomSlot + 'px');
-    this.root.style.setProperty('--ht-eff-bottom-strip', this.bottomStrip + 'px');
-    this.H = H;
-    this.svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    this.svg.setAttribute('width', W); this.svg.setAttribute('height', H);
-    this.stage.style.height = H + 'px';
-    if (this.globe) { try { this.globe.setGeometry(W, H - this.bottomStrip, this.cx, this.ballCy, this.Rball); } catch (err) { this.globeError(err); this.globe = null; } }
-    this.drawGuides();
-    this.render();
+    H = Math.max(H, Math.round(this.cy - this.Raxis * Math.cos(endA) + (endA > Math.PI / 2 ? 34 : 24)));
+    // wrapping halo (sweep > 90 deg): a free strip under the lane ends for stage controls (the globe zoom pill)
+    var wrap = this.theta > Math.PI / 2, slot = wrap ? num(st, '--ht-bottom-slot', 0) : 0;
+    // phones (no wrap): an optional strip BELOW the globe holds the globe zoom pill, so it never sits on the Earth
+    var strip = wrap ? 0 : num(st, '--ht-bottom-strip', 0);
+    return { H: H + slot + strip, wrap: wrap, slot: slot, strip: strip };
   };
 
   // Minimum on-screen width for short spans is a PIXEL minimum, so in u it depends on the zoom (w).
@@ -1025,8 +1040,19 @@
   /* ---------- events ---------- */
   P.bind = function () {
     var self = this, st = this.stage;
-    if (global.ResizeObserver) { var lw = 0; new ResizeObserver(function () { if (st.clientWidth !== lw) { lw = st.clientWidth; self.widths = {}; self.layout(); } }).observe(st); }
-    else global.addEventListener('resize', function () { self.layout(); });
+    // v0.7: the ring is derived from the globe, so every size change re-runs layout(): stage resize (ResizeObserver),
+    // window resize / orientation change / pixel-ratio change (key check), and every globe zoom step (globe.onZoom).
+    var lw = 0, lk = '', fit = function () {
+      var key = st.clientWidth + '|' + global.innerWidth + '|' + (global.devicePixelRatio || 1) + '|' + (global.matchMedia && global.matchMedia('(orientation: portrait)').matches ? 'p' : 'l');
+      if (st.clientWidth === lw && key === lk) return; lw = st.clientWidth; lk = key; self.widths = {}; self.layout();
+    };
+    if (global.ResizeObserver) new ResizeObserver(fit).observe(st);
+    ['resize', 'orientationchange'].forEach(function (ev) { global.addEventListener(ev, function () { setTimeout(fit, ev === 'orientationchange' ? 120 : 0); }); });
+    if (global.visualViewport) global.visualViewport.addEventListener('resize', fit);
+    if (this.globe) this.globe.onZoom = function () {   // one layout per frame, however many zoom events arrive
+      if (self.zRaf) return;
+      self.zRaf = (global.requestAnimationFrame || function (f) { return setTimeout(f, 16); })(function () { self.zRaf = 0; self.layout(true); });
+    };
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { self.widths = {}; self.render(); });
 
     st.addEventListener('keydown', function (e) {

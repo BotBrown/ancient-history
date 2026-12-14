@@ -40,7 +40,9 @@
   --ht-earth-gap: 26;
   --ht-window: 1;
   --ht-min-span-px: 44;
-  --ht-ellipse: .71;             /* ry/rx of the halo (1 = circle); mockup rx 660 / ry 470 */
+  --ht-ellipse: 1;               /* v0.7: ignored. The halo is always a true circle concentric with the globe (face-on, 90 deg) */
+  --ht-globe-r-w: .70;           /* v0.7: globe radius at zoom 1 as a fraction of the stage width (wide stages); 0 = fit the width (phones) */
+  --ht-globe-edge: 27;           /* v0.7: with --ht-globe-r-w: 0 the globe is this many px short of each stage side */
   --ht-max-lanes: 8;             /* v0.5.0: 32 civs; more lanes than this -> compact mode (pitch squeezed) */
   --ht-min-lane-pitch: 16;
   --ht-spokes: 1;                /* v0.2.5: faint year spokes under the major ticks */
@@ -53,7 +55,7 @@
 }
 @media (max-width: 640px) {
   :where(.halo-timeline) { --ht-sweep-deg: 52; --ht-lane-pitch: 30; --ht-earth-reveal: 150; --ht-window: .5; --ht-label-size: 13px;
-    --ht-max-lanes: 5; --ht-min-lane-pitch: 17; --ht-ellipse: .8; --ht-min-inner-radius: 120; --ht-side-margin: 10;
+    --ht-max-lanes: 5; --ht-min-lane-pitch: 17; --ht-globe-r-w: 0; --ht-side-margin: 10;
     /* v0.2.5: the ring is wider than a phone, so fit the sweep to the screen: the whole window and its dates stay visible */
     --ht-fit-sweep: 1; --ht-side-margin: 16; --ht-earth-reveal: 190; --ht-earth-reveal-w: 0;
     --ht-bottom-strip: 58; /* strip under the globe for the zoom pill (see .has-strip below) */ }
@@ -63,7 +65,7 @@
    the full time range in view, and the whole Earth inside the innermost lane. */
 @media (orientation: portrait) and (min-width: 520px) and (max-width: 1100px) {
   /* v0.2.5 follow-up: pitch 18.75 -> 16.5, gap 22 -> 16, margin 36 -> 30: inner lane (and globe) about 25px larger */
-  :where(.halo-timeline) { --ht-sweep-deg: 108; --ht-ellipse: 1.1; --ht-window: 1; --ht-max-lanes: 4; --ht-min-lane-pitch: 16.5;
+  :where(.halo-timeline) { --ht-sweep-deg: 108; --ht-window: 1; --ht-max-lanes: 4; --ht-min-lane-pitch: 16.5;
     --ht-lane-pitch: 30; --ht-min-inner-radius: 110; --ht-side-margin: 30; --ht-fit-sweep: 0; --ht-earth-reveal: 150;
     --ht-earth-reveal-frac: 1; --ht-earth-gap: 16; --ht-label-size: 13px; --ht-bottom-slot: 60; --ht-earth-reveal-w: 0; }
 }
