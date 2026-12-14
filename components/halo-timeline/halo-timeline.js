@@ -315,7 +315,7 @@
         });
         return x;
       });
-      it.link = h('a', { 'class': 'ht-open', href: it.url, tabindex: '-1',
+      it.link = h('a', { 'class': 'ht-open', href: it.url, tabindex: '-1', draggable: 'false',
         'aria-label': it.name + ', ' + self.fmtRange(it, true) + '. Activate to show it on the globe; activate again to open its page.' }, self.overlay);
       it.link.addEventListener('click', function (e) {
         if (e.ctrlKey || e.metaKey || e.shiftKey || e.button > 0) return;   // new tab etc.: plain link
@@ -335,7 +335,7 @@
     this.zoomInBtn = mk('+', 'ht-zoom-in', function () { self.zoom(1 / 1.4); }, 'Zoom in');
     this.listBtn = mk('Show list view', 'ht-list-toggle', function () { self.toggleList(); });
     this.listBtn.setAttribute('aria-expanded', 'false'); this.listBtn.setAttribute('aria-controls', id + '-list');
-    h('span', { 'class': 'ht-hint', 'aria-hidden': 'true' }, bar, 'Drag, scroll or use arrow keys · hatched ends = approximate dates · dashed = wider dating');
+    h('span', { 'class': 'ht-hint', 'aria-hidden': 'true' }, bar, 'Drag to pan · pinch or Ctrl+scroll to zoom time · hatched ends = approximate dates · dashed = wider dating');
     this.live = h('div', { 'class': 'ht-sr-only', 'aria-live': 'polite', 'aria-atomic': 'true' }, r);
 
     var hl = String(this.opts.headingLevel || r.getAttribute('data-heading-level') || 2);
@@ -354,7 +354,7 @@
     });
     this.hl = hl;
     if (this.root.getAttribute('data-globe') && global.HaloGlobe) {
-      try { this.globe = new global.HaloGlobe(this.globeHost, { src: this.root.getAttribute('data-globe'), reduced: this.reduced, onError: function (e) { self.globeError(e); } }); }
+      try { this.globe = new global.HaloGlobe(this.globeHost, { src: this.root.getAttribute('data-globe'), pinchZoom: false, reduced: this.reduced, onError: function (e) { self.globeError(e); } }); }
       catch (err) { this.globeError(err); }
     } else if (this.root.getAttribute('data-globe')) this.globeError(new Error('halo-globe.js did not load'));
   };
@@ -1097,29 +1097,102 @@
       self.u0 = next; self.render(); self.announceView();
     }, { passive: false });
 
-    var drag = null;
+    /* ---- v0.8: time-axis zoom (pinch / ctrl+wheel / trackpad gesture) and drag-from-marker ---- */
+    var drag = null, pin = null, tps = {}, lastPack = 0, packT = 0, MOVE_PX = 8;
+    var NOZ = '.hg-zoom,.ht-ms-card,input,select,textarea,label,summary';
+    // keep the date under the focal point (client x,y) fixed while the visible span becomes nw
+    var focal = function (cx, cy) {
+      var r = st.getBoundingClientRect(), a = Math.atan2(cx - r.left - self.cx, self.cy - (cy - r.top));
+      a = clamp(a, -self.theta, self.theta);
+      return { a: a, u: self.u0 + (a + self.theta) / (2 * self.theta) * self.w };
+    };
+    var zoomTo = function (f, cx, cy, nw, now) {
+      var w = clamp(nw, self.ZOOM_MIN, self.ZOOM_MAX); self.w = w;
+      self.u0 = self.clampU0(f.u - (f.a + self.theta) / (2 * self.theta) * w);
+      self.updateZoomBtns(w); self.render();
+      if (now - lastPack > 120) { lastPack = now; self.afterZoom(); }   // re-pack lanes while the span changes
+    };
+    var settle = function () { clearTimeout(packT); packT = setTimeout(function () { self.lanesForW = null; self.afterZoom(); self.announceView(); }, 160); };
+    var tdist = function () { var k = Object.keys(tps), a = tps[k[0]], b = tps[k[1]]; return { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 }; };
+    var root = this.root;
+    // Root capture runs before the globe's own stage listeners, so two fingers anywhere on the stage zoom the TIME axis
+    // and never the globe or the page. The globe is suspended for the whole gesture (it only spins on one-finger drags).
+    root.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'touch' || !st.contains(e.target) || (e.target.closest && e.target.closest(NOZ))) return;
+      tps[e.pointerId] = [e.clientX, e.clientY];
+      if (Object.keys(tps).length >= 2 && !pin) {
+        self.stopInertia(); self.stopAnim(); drag = null; st.classList.remove('is-dragging');
+        var m = tdist(); pin = { d0: m.d, w0: self.w, f: focal(m.x, m.y) };
+        if (self.globe) self.globe.suspend = true;
+        Object.keys(tps).forEach(function (id) { try { st.setPointerCapture(+id); } catch (_) {} });
+        self.noClickUntil = performance.now() + 500;
+      }
+    }, true);
+    root.addEventListener('pointermove', function (e) {
+      if (!tps[e.pointerId]) return;
+      tps[e.pointerId] = [e.clientX, e.clientY];
+      if (!pin || Object.keys(tps).length < 2) return;
+      e.stopPropagation(); e.preventDefault();
+      var m = tdist(); pin.f.a = focal(m.x, m.y).a;   // follow the pinch centre (pinch + pan)
+      zoomTo(pin.f, m.x, m.y, pin.w0 * pin.d0 / m.d, performance.now()); settle();
+    }, true);
+    var tpEnd = function (e) {
+      if (!tps[e.pointerId]) return;
+      delete tps[e.pointerId];
+      if (pin && Object.keys(tps).length < 2) settle();
+      if (!Object.keys(tps).length) { if (pin) self.noClickUntil = performance.now() + 350; pin = null; if (self.globe) self.globe.suspend = false; }
+    };
+    root.addEventListener('pointerup', tpEnd, true); root.addEventListener('pointercancel', tpEnd, true);
+    // iOS Safari: stop the page's own pinch-zoom / gesture over the stage (page scroll elsewhere is untouched)
+    ['touchstart', 'touchmove'].forEach(function (n) { st.addEventListener(n, function (e) { if (e.touches && e.touches.length > 1) e.preventDefault(); }, { passive: false }); });
+    var g0 = null;
+    st.addEventListener('gesturestart', function (e) { e.preventDefault(); if (pin) return; g0 = { w0: self.w, f: focal(isFinite(e.clientX) && e.clientX ? e.clientX : st.getBoundingClientRect().left + self.cx, isFinite(e.clientY) && e.clientY ? e.clientY : st.getBoundingClientRect().top + 40) }; });
+    st.addEventListener('gesturechange', function (e) { e.preventDefault(); if (pin || !g0 || !(e.scale > 0)) return; zoomTo(g0.f, 0, 0, g0.w0 / e.scale, performance.now()); settle(); });
+    st.addEventListener('gestureend', function (e) { e.preventDefault(); g0 = null; });
+    // Ctrl+wheel (also a laptop trackpad pinch) zooms the time axis about the pointer, anywhere on the stage, before the
+    // globe sees it. Plain wheel is unchanged (globe zoom over the disc, timeline pan elsewhere).
+    root.addEventListener('wheel', function (e) {
+      if (!e.ctrlKey || !st.contains(e.target) || (e.target.closest && e.target.closest(NOZ))) return;
+      e.preventDefault(); e.stopPropagation(); self.stopInertia(); self.stopAnim();
+      var d = clamp(e.deltaY * (e.deltaMode === 1 ? 16 : 1), -60, 60);
+      zoomTo(focal(e.clientX, e.clientY), e.clientX, e.clientY, self.w * Math.exp(d * 0.01), performance.now()); settle();
+    }, { capture: true, passive: false });
+
+    // Drag / scroll: starts on empty ring, a bar or label, OR a civ / milestone marker. Movement under MOVE_PX is a tap:
+    // the marker activates normally. Past it the timeline pans and the click that would follow is swallowed.
+    st.addEventListener('dragstart', function (e) { if (e.target.closest && e.target.closest('.ht-open,.ht-ms')) e.preventDefault(); });
+    st.addEventListener('mousedown', function (e) { if (e.button === 0 && e.target.closest && e.target.closest('.ht-open,.ht-ms')) e.preventDefault(); });   // no focus-select / native link drag on a drag
+    st.addEventListener('click', function (e) {
+      if (self.noClickUntil && performance.now() < self.noClickUntil) { e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation(); self.noClickUntil = 0; }
+    }, true);
     st.addEventListener('pointerdown', function (e) {
-      if (e.button !== 0 || e.target.closest('a,button')) return;
-      self.stopInertia(); self.stopAnim();
-      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, lt: performance.now(), v: 0, moved: false, target: e.target, type: e.pointerType };
+      if (e.button !== 0 || pin || Object.keys(tps).length > 1) return;
+      var t = e.target; if (t.closest && t.closest(NOZ)) return;
+      var onMarker = t.closest && t.closest('.ht-open,.ht-ms,.ht-span');
+      if (!onMarker && t.closest && t.closest('a,button')) return;
+      self.noClickUntil = 0; self.stopInertia(); self.stopAnim();
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, lx: e.clientX, lt: performance.now(), v: 0, moved: false, target: t, type: e.pointerType, thr: onMarker ? MOVE_PX : 6 };
     });
     st.addEventListener('pointermove', function (e) {
-      if (!drag || e.pointerId !== drag.id) return;
+      if (!drag || e.pointerId !== drag.id || pin) return;
       var dx = e.clientX - drag.x;
       if (!drag.moved) {
-        if (Math.abs(dx) < 6) return;
+        if (Math.abs(dx) < drag.thr && Math.abs(e.clientY - drag.y) < drag.thr) return;
         if (drag.type !== 'mouse' && Math.abs(e.clientY - drag.y) > Math.abs(dx)) { drag = null; return; }
+        if (Math.abs(dx) < drag.thr) return;
         drag.moved = true; try { st.setPointerCapture(e.pointerId); } catch (_) {}
-        st.classList.add('is-dragging');
+        st.classList.add('is-dragging'); drag.lx = e.clientX;
       }
       var now = performance.now(), ddx = e.clientX - drag.lx, dt = now - drag.lt;
       if (dt > 0) drag.v = 0.8 * (ddx / dt) + 0.2 * drag.v;
       drag.lx = e.clientX; drag.lt = now;
       self.u0 = self.clampU0(self.u0 - self.pxToU(ddx)); self.render();
+      e.preventDefault();
     });
     var end = function (e) {
       if (!drag || e.pointerId !== drag.id) return;
       var d = drag; drag = null; st.classList.remove('is-dragging');
+      if (d.moved) self.noClickUntil = performance.now() + 400;   // the click that follows a drag must not activate anything
       if (e.type === 'pointercancel') return;
       if (!d.moved) {
         var sp = d.target.closest && d.target.closest('.ht-span');

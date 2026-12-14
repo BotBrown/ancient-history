@@ -72,7 +72,7 @@
 
 .halo-timeline { position: relative; color: var(--ht-text); background: var(--ht-bg); font-family: var(--ht-font-body); }
 .ht-sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.ht-stage { position: relative; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; outline: none; }
+.ht-stage { position: relative; overflow: hidden; touch-action: pan-y; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; cursor: grab; outline: none; }
 .ht-stage:focus-visible { box-shadow: inset 0 0 0 2px var(--ht-focus); }
 .ht-stage.is-dragging { cursor: grabbing; }
 .ht-globe, .ht-globe canvas { position: absolute; inset: 0; pointer-events: none; }
@@ -337,3 +337,6 @@ html.ht-story-open { overflow: hidden; }
   color-mix(in srgb, var(--ht-accent) 35%, transparent) 0, color-mix(in srgb, var(--ht-accent) 35%, transparent) var(--ht-eff-bottom-strip, 0px), transparent 0); }
 .halo-timeline.has-strip .ht-stage > .hg-zoom { left: 50%; right: auto; transform: translateX(-50%);
   bottom: max(2px, calc((var(--ht-eff-bottom-strip, 56px) - 44px) / 2)); max-width: calc(100% - 16px); }
+
+/* v0.8: markers are drag handles too (touch-action stays pan-y from the stage; no iOS link preview on long-press) */
+.ht-open, .ht-ms { -webkit-touch-callout: none; -webkit-user-drag: none; user-select: none; -webkit-user-select: none; }

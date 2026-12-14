@@ -249,6 +249,7 @@
       var a = ptrs[k[0]], b = ptrs[k[1]];
       pinch = { d0: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, z0: self.zoom, mx: (a[0] + b[0]) / 2, my: (a[1] + b[1]) / 2 };
       drag = null;
+      if (self.opts.pinchZoom === false) self.suspend = true;   // v0.8: two fingers zoom the timeline, not the globe
     };
     st.addEventListener('pointerdown', function (e) {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
@@ -265,6 +266,7 @@
     var move = function (e) {
       if (!ptrs[e.pointerId]) return;
       var p = local(e); ptrs[e.pointerId] = p;
+      if (self.suspend) return;   // the timeline owns a two-finger gesture: the globe neither zooms nor spins
       if (pinch) {
         var k = Object.keys(ptrs), a = ptrs[k[0]], b = ptrs[k[1]]; if (!b) return;
         var d = Math.hypot(a[0] - b[0], a[1] - b[1]), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
