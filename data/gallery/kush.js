@@ -90,6 +90,66 @@ window.CIV_GALLERY["kush"] = {
    "kind": "art",
    "note": "Artist's reconstruction. Meroitic hieroglyphic and cursive inscriptions and Egyptianizing royal reliefs exist at Naqa and Meroe; the signs shown are abstract and not meant to be read, and the carving scene is imagined.",
    "alt": "Carving the Meroitic Script at Naqa. On a sandstone temple wall, a sculptor cuts a royal pair in relief beside rows of Meroitic cursive signs, with pigment pots and chisels at hand under hot afternoon light. Medium: inscriptions and relief carving."
+  },
+  {
+   "src": "assets/gallery/kush/kush-09.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Spherical jar with four rows of painted decoration",
+   "medium": "Painted Ceramics",
+   "caption": "Meroitic Period, 100 B.C.–A.D. 300. Pottery, paint.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Spherical jar with four rows of painted decoration. Meroitic Period, 100 B.C.–A.D. 300. Pottery, paint.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Rogers Fund, 1908; 08.202.47)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/548213"
+  },
+  {
+   "src": "assets/gallery/kush/kush-10.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Head, probably from a composite statuette",
+   "medium": "Sculpture",
+   "caption": "Meroitic, ca. 532 B.C.–339 A.D.. Serpentine.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them. The Met dates this head broadly, from about 532 BCE to 339 CE.",
+   "alt": "Head, probably from a composite statuette. Meroitic, ca. 532 B.C.–339 A.D.. Serpentine.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Bequest of Nanette B. Kelekian, 2020; 2021.41.48)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/329946"
+  },
+  {
+   "src": "assets/gallery/kush/kush-11.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Anklet",
+   "medium": "Jewelry",
+   "caption": "Meroitic Period, A.D. 100–250. Cupreous alloy.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Anklet. Meroitic Period, A.D. 100–250. Cupreous alloy.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Gift of Oxford University Expedition to Nubia, 1926; 26.4.110a)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/548351"
+  },
+  {
+   "src": "assets/gallery/kush/kush-12.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Archer's ring",
+   "medium": "Archer's Ring",
+   "caption": "Meroitic Period, 300 B.C.–A.D. 350. Tonalite.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Archer's ring. Meroitic Period, 300 B.C.–A.D. 350. Tonalite.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Gift of Oxford University Expedition to Nubia, 1926; 26.4.127)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/573599"
   }
  ]
 };

@@ -90,6 +90,66 @@ window.CIV_GALLERY["islamic-caliphates"] = {
    "kind": "art",
    "note": "Artist's reconstruction: The oud and qanun are classical medieval instruments; their exact forms in the early caliphates are partly inferred from texts and later images.",
    "alt": "Oud, Qanun and Inlaid Box. A carved-rosette oud, a qanun zither and a mother-of-pearl inlaid wooden box rest on a woven rug."
+  },
+  {
+   "src": "assets/gallery/islamic-caliphates/islamic-caliphates-09.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Dish with Splashes of Green",
+   "medium": "Glazed Ceramics",
+   "caption": "Iraq, Basra, Abbasid period (750–1258), 830–900. Earthenware with overglaze design.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Dish with Splashes of Green. Iraq, Basra, Abbasid period (750–1258), 830–900. Earthenware with overglaze design.",
+   "photo": true,
+   "credit": "The Cleveland Museum of Art (The Worcester R. Warner Collection; 1915.304)",
+   "license": "CC0 1.0 public domain (Cleveland Museum of Art Open Access)",
+   "sourceUrl": "https://clevelandart.org/art/1915.304"
+  },
+  {
+   "src": "assets/gallery/islamic-caliphates/islamic-caliphates-10.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Folio from a Qur'an",
+   "medium": "Qur'an Calligraphy",
+   "caption": "Probably Egypt, Abbasid period (750–1258), 800s. Opaque watercolor, ink, and gold on parchment.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Folio from a Qur'an. Probably Egypt, Abbasid period (750–1258), 800s. Opaque watercolor, ink, and gold on parchment.",
+   "photo": true,
+   "credit": "The Cleveland Museum of Art (Edward L. Whittemore Fund; 1933.493)",
+   "license": "CC0 1.0 public domain (Cleveland Museum of Art Open Access)",
+   "sourceUrl": "https://clevelandart.org/art/1933.493"
+  },
+  {
+   "src": "assets/gallery/islamic-caliphates/islamic-caliphates-11.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Segmentum from a Tunic",
+   "medium": "Tapestry-Woven Textile",
+   "caption": "Egypt, Abbasid period (750–1258), 750–99. Linen and wool: tapestry.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Segmentum from a Tunic. Egypt, Abbasid period (750–1258), 750–99. Linen and wool: tapestry.",
+   "photo": true,
+   "credit": "The Cleveland Museum of Art (The A. W. Ellenberger, Sr., Endowment Fund; 1969.38)",
+   "license": "CC0 1.0 public domain (Cleveland Museum of Art Open Access)",
+   "sourceUrl": "https://clevelandart.org/art/1969.38"
+  },
+  {
+   "src": "assets/gallery/islamic-caliphates/islamic-caliphates-12.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Luster Bowl with Antelope",
+   "medium": "Lustreware",
+   "caption": "Egypt, Fustat (Old Cairo), Fatimid period (909–1171), 1000s. Earthenware with luster-painted design.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Luster Bowl with Antelope. Egypt, Fustat (Old Cairo), Fatimid period (909–1171), 1000s. Earthenware with luster-painted design.",
+   "photo": true,
+   "credit": "The Cleveland Museum of Art (Purchase from the J. H. Wade Fund; 1944.476)",
+   "license": "CC0 1.0 public domain (Cleveland Museum of Art Open Access)",
+   "sourceUrl": "https://clevelandart.org/art/1944.476"
   }
  ]
 };

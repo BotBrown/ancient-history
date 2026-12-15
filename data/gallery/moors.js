@@ -90,6 +90,51 @@ window.CIV_GALLERY["moors"] = {
    "kind": "art",
    "note": "Artist's reconstruction. Granada silk with star and band patterns survives in museums; loom type, workshop and exact colour schemes are inferred.",
    "alt": "Nasrid Silk Looms. Beside a courtyard fountain in Granada, weavers work silk and gold thread into geometric star patterns in red, blue and white, with finished bolts and dyed skeins stacked nearby. Medium: textiles."
+  },
+  {
+   "src": "assets/gallery/moors/moors-09.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Tiraz of Caliph ‘Abd al-Rahman III, from the reliquary of Santa Librada, Cathedral of Seqüenza",
+   "medium": "Tiraz Textile",
+   "caption": "Spain, Cordoba, Spanish Umayyad period (756–1031), 941–42. Linen; silk: embroidery.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Tiraz of Caliph ‘Abd al-Rahman III, from the reliquary of Santa Librada, Cathedral of Seqüenza. Spain, Cordoba, Spanish Umayyad period (756–1031), 941–42. Linen; silk: embroidery.",
+   "photo": true,
+   "credit": "The Cleveland Museum of Art (Anonymous Gift; 1977.188)",
+   "license": "CC0 1.0 public domain (Cleveland Museum of Art Open Access)",
+   "sourceUrl": "https://clevelandart.org/art/1977.188"
+  },
+  {
+   "src": "assets/gallery/moors/moors-10.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Silk curtain from the Alhambra palace",
+   "medium": "Silk Weaving",
+   "caption": "Spain, Granada, Nasrid period, 1300s. Lampas and taqueté: silk.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Silk curtain from the Alhambra palace. Spain, Granada, Nasrid period, 1300s. Lampas and taqueté: silk.",
+   "photo": true,
+   "credit": "The Cleveland Museum of Art (Leonard C. Hanna Jr. Fund; 1982.16)",
+   "license": "CC0 1.0 public domain (Cleveland Museum of Art Open Access)",
+   "sourceUrl": "https://clevelandart.org/art/1982.16"
+  },
+  {
+   "src": "assets/gallery/moors/moors-11.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Column Capital",
+   "medium": "Carved Marble Capital",
+   "caption": "Spain, Cordoba, Madinat al-Zahra, Spanish Umayyad period (756–1031), c. 960–76. Marble.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Column Capital. Spain, Cordoba, Madinat al-Zahra, Spanish Umayyad period (756–1031), c. 960–76. Marble.",
+   "photo": true,
+   "credit": "The Cleveland Museum of Art (Leonard C. Hanna Jr. Fund; 2021.4)",
+   "license": "CC0 1.0 public domain (Cleveland Museum of Art Open Access)",
+   "sourceUrl": "https://clevelandart.org/art/2021.4"
   }
  ]
 };

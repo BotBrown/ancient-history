@@ -33,11 +33,11 @@
     return e;
   }
   var tipN = 0, openTip = null;
-  function tag(parent, note) {        // the tag (a button when there is a note to reveal)
-    var w = h('span', { 'class': 'gal-tagwrap' }, parent);
-    if (!note) { h('span', { 'class': 'gal-tag' }, w, 'Artist\u2019s reconstruction'); return w; }
+  function tag(parent, note, photo) {  // the tag (a button when there is a note to reveal); v0.6.1: museum photos say so
+    var w = h('span', { 'class': 'gal-tagwrap' }, parent), label = photo ? 'Museum photo' : 'Artist\u2019s reconstruction';
+    if (!note) { h('span', { 'class': 'gal-tag' + (photo ? ' gal-tag-photo' : '') }, w, label); return w; }
     var id = 'gal-tip-' + (++tipN);
-    var b = h('button', { type: 'button', 'class': 'gal-tag', 'aria-expanded': 'false', 'aria-describedby': id }, w, 'Artist\u2019s reconstruction');
+    var b = h('button', { type: 'button', 'class': 'gal-tag' + (photo ? ' gal-tag-photo' : ''), 'aria-expanded': 'false', 'aria-describedby': id }, w, label);
     h('span', { 'class': 'gal-tip', role: 'tooltip', id: id }, w, note);
     b.addEventListener('click', function (e) {
       e.stopPropagation(); var on = b.getAttribute('aria-expanded') !== 'true';
@@ -64,7 +64,7 @@
     fig.insertBefore(btn, img); btn.appendChild(img);
     btn.addEventListener('click', function () { open(i, btn); });
     var rec = fig.querySelector('.gal-recon');
-    if (rec) { rec.textContent = ''; tag(rec, it.note); }
+    if (rec) { rec.textContent = ''; tag(rec, it.note, it.photo); }
   });
   sec.classList.add('is-enhanced');
 
@@ -96,7 +96,7 @@
   filter('all'); if (status) status.textContent = '';
 
   // ---- lightbox (built once, on first open)
-  var lb, lbImg, lbMed, lbTitle, lbCap, lbNote, lbCount, lbClose, idx = 0, seq = [], opener = null, outside = [];
+  var lbCredit, lb, lbImg, lbMed, lbTitle, lbCap, lbNote, lbCount, lbClose, idx = 0, seq = [], opener = null, outside = [];
   function build() {
     lb = h('div', { 'class': 'gal-lb', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'gal-lb-title', tabindex: '-1', hidden: '' }, document.body);   // tabindex -1: a click on the picture/caption focuses the dialog itself, so Esc and the arrow keys keep working
     var bar = h('div', { 'class': 'gal-lb-bar' }, lb);
@@ -110,7 +110,7 @@
     var prev = h('button', { type: 'button', 'class': 'gal-lb-btn gal-lb-prev', 'aria-label': 'Previous image' }, stage, '\u2039');
     var next = h('button', { type: 'button', 'class': 'gal-lb-btn gal-lb-next', 'aria-label': 'Next image' }, stage, '\u203A');
     var cap = h('div', { 'class': 'gal-lb-cap' }, lb);
-    lbMed = h('p', { 'class': 'gal-medium gal-lb-medium' }, cap); lbTitle = h('h2', { id: 'gal-lb-title' }, cap); lbCap = h('p', null, cap); lbNote = h('p', { 'class': 'gal-lb-note' }, cap);
+    lbMed = h('p', { 'class': 'gal-medium gal-lb-medium' }, cap); lbTitle = h('h2', { id: 'gal-lb-title' }, cap); lbCap = h('p', null, cap); lbNote = h('p', { 'class': 'gal-lb-note' }, cap); lbCredit = h('p', { 'class': 'gal-lb-credit', hidden: '' }, cap);
     lbClose.addEventListener('click', close);
     prev.addEventListener('click', function () { step(-1); }); next.addEventListener('click', function () { step(1); });
     lb.addEventListener('click', function (e) { if (e.target === lb || e.target === stage) close(); });
@@ -139,8 +139,13 @@
     var i = seq[idx], it = G.items[i];
     lbImg.src = '../' + it.src; lbImg.width = it.w; lbImg.height = it.h; lbImg.alt = it.alt;
     lbMed.textContent = it.medium || ''; lbMed.hidden = !it.medium; lbTitle.textContent = it.title || it.caption; lbCap.textContent = it.title ? it.caption : ''; lbCap.hidden = !lbCap.textContent;
-    lbNote.textContent = ''; tag(lbNote, '');
+    lbNote.textContent = ''; tag(lbNote, '', it.photo);
     if (it.note) lbNote.appendChild(document.createTextNode(it.note));
+    lbCredit.textContent = ''; lbCredit.hidden = !it.photo;
+    if (it.photo) {
+      lbCredit.appendChild(document.createTextNode('Photo: ' + (it.credit || '') + '. Licence: ' + (it.license || '') + '. '));
+      if (/^https:\/\//.test(it.sourceUrl || '')) h('a', { href: it.sourceUrl, rel: 'noopener noreferrer' }, lbCredit, 'Museum record');
+    }
     lbCount.textContent = (idx + 1) + ' / ' + seq.length + (it.kind ? ' \u00B7 ' + LABEL[it.kind] : '');
     var pre = new Image(); pre.src = '../' + G.items[seq[(idx + 1) % seq.length]].src;   // warm the next one
   }

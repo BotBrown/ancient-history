@@ -90,6 +90,36 @@ window.CIV_GALLERY["kerma"] = {
    "kind": "art",
    "note": "Artist's reconstruction: Inlaid funerary beds are known from Kerma tombs, but the harp and drums are drawn from wider Nile traditions; the chamber, wall paintings and instrument shapes are reconstructed.",
    "alt": "Inlaid Bed, Harp and Drums. A wooden bed inlaid with ivory hippopotamuses and giraffes stands beside an arched harp and hand drums in a burial chamber."
+  },
+  {
+   "src": "assets/gallery/kerma/kerma-09.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Classic Kerma Beaker",
+   "medium": "Kerma Ware Ceramics",
+   "caption": "Middle Kingdom, ca. 1802–1640 B.C.. Pottery.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them. The Met files it under the dates of Egypt's Middle Kingdom; the ware itself is Nubian Kerma pottery.",
+   "alt": "Classic Kerma Beaker. Middle Kingdom, ca. 1802–1640 B.C.. Pottery.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Rogers Fund, 1920; 20.2.45)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/545772"
+  },
+  {
+   "src": "assets/gallery/kerma/kerma-10.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Kerma ware bowl",
+   "medium": "Kerma Ware Ceramics",
+   "caption": "Second Intermediate Period–Early New Kingdom, ca. 1580–1458 BCE. Pottery.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them. An archive photograph from the museum record, with a scale bar and the field number written on the object.",
+   "alt": "Kerma ware bowl. Second Intermediate Period–Early New Kingdom, ca. 1580–1458 BCE. Pottery.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Rogers Fund, 1916; 16.10.227)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/546967"
   }
  ]
 };

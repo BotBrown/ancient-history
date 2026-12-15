@@ -90,6 +90,36 @@ window.CIV_GALLERY["indus"] = {
    "kind": "art",
    "note": "Artist's reconstruction. Bronze figurines and the lost-wax method are attested by finds; the furnace, the moulds and this workshop are inferred and invented.",
    "alt": "Lost-Wax Bronze Casting. A metalworker pours molten bronze into clay moulds built around wax models, the method behind small bronze figures like the Dancing Girl of Mohenjo-daro."
+  },
+  {
+   "src": "assets/gallery/indus/indus-10.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Figure of a bull",
+   "medium": "Animal Figurine",
+   "caption": "Indus, Mature Harappan, ca. 2600–1900 BCE. Serpentine.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Figure of a bull. Indus, Mature Harappan, ca. 2600–1900 BCE. Serpentine.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Purchase, Nathaniel Spear Jr. and James N. Spear Gifts, 1986; 1986.280)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/327234"
+  },
+  {
+   "src": "assets/gallery/indus/indus-11.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Bowl with painted decoration",
+   "medium": "Painted Pottery",
+   "caption": "Indus, Early Harappan, ca. early to mid-3rd millennium BCE. Ceramic, paint.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Bowl with painted decoration. Indus, Early Harappan, ca. early to mid-3rd millennium BCE. Ceramic, paint.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Rogers Fund and Purchase, Joseph Pulitzer Bequest, by exchange, 1957; 57.99.2)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/324704"
   }
  ]
 };

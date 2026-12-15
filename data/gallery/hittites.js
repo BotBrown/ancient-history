@@ -90,6 +90,66 @@ window.CIV_GALLERY["hittites"] = {
    "kind": "life",
    "note": "Artist's reconstruction: Hittite relief vases show music scenes, but their exact figure style is simplified; this vase and its look, partly Greek-like, are reconstructed, and no Hittite melody survives.",
    "alt": "Relief Vase with Musicians. A large decorated vase and a stone relief show musicians with a long-necked lute, a lyre and cymbals in a lamplit palace room."
+  },
+  {
+   "src": "assets/gallery/hittites/hittites-09.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Vessel terminating in the forepart of a bull",
+   "medium": "Silverwork",
+   "caption": "Hittite, ca. 14th–13th century BCE. Silver.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Vessel terminating in the forepart of a bull. Hittite, ca. 14th–13th century BCE. Silver.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Gift of Norbert Schimmel Trust, 1989; 1989.281.11)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/327400"
+  },
+  {
+   "src": "assets/gallery/hittites/hittites-10.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Priest-King or Deity",
+   "medium": "Stone Sculpture",
+   "caption": "Hittite, North Syria, c. 1600 BCE. Basalt with bone eyes (left, ancient; right, restored).",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them. The museum catalogues it as Hittite, North Syria; the right eye is a modern restoration.",
+   "alt": "Priest-King or Deity. Hittite, North Syria, c. 1600 BCE. Basalt with bone eyes (left, ancient; right, restored).",
+   "photo": true,
+   "credit": "The Cleveland Museum of Art (Leonard C. Hanna Jr. Fund; 1971.45)",
+   "license": "CC0 1.0 public domain (Cleveland Museum of Art Open Access)",
+   "sourceUrl": "https://clevelandart.org/art/1971.45"
+  },
+  {
+   "src": "assets/gallery/hittites/hittites-11.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Stamp seal",
+   "medium": "Stamp Seals",
+   "caption": "Hittite, ca. 17th–16th century BCE. Hematite.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Stamp seal. Hittite, ca. 17th–16th century BCE. Hematite.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Gift of Nanette B. Kelekian, in memory of Charles Dikran and Beatrice Kelekian, 1999; 1999.325.203)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/327799"
+  },
+  {
+   "src": "assets/gallery/hittites/hittites-12.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Hittite Vessel with Four Scenes Molded and Carved in Relief",
+   "medium": "Moulded Ceramics",
+   "caption": "Eastern Turkey, Hittite, 1400–1200 BCE. Burnished earthenware.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Hittite Vessel with Four Scenes Molded and Carved in Relief. Eastern Turkey, Hittite, 1400–1200 BCE. Burnished earthenware.",
+   "photo": true,
+   "credit": "The Cleveland Museum of Art (Purchase from the J. H. Wade Fund; 1985.70)",
+   "license": "CC0 1.0 public domain (Cleveland Museum of Art Open Access)",
+   "sourceUrl": "https://clevelandart.org/art/1985.70"
   }
  ]
 };

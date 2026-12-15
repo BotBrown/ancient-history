@@ -90,6 +90,51 @@ window.CIV_GALLERY["minoan"] = {
    "kind": "life",
    "note": "Artist's reconstruction: Lyres, sistra, pyxides and faience are attested in the Aegean; the grouping and the string count are reconstructed.",
    "alt": "Lyre, Sistrum and Ivory Box. A seven-stringed lyre, a bronze sistrum, an ivory pyxis and faience vessels sit on a low table by a window onto the sea."
+  },
+  {
+   "src": "assets/gallery/minoan/minoan-09.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Minoan Petal Bowl",
+   "medium": "Stone Vessel",
+   "caption": "Crete, 1600–1500 BCE. Stone.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Minoan Petal Bowl. Crete, 1600–1500 BCE. Stone.",
+   "photo": true,
+   "credit": "The Cleveland Museum of Art (The A. W. Ellenberger, Sr., Endowment Fund; 1927.435)",
+   "license": "CC0 1.0 public domain (Cleveland Museum of Art Open Access)",
+   "sourceUrl": "https://clevelandart.org/art/1927.435"
+  },
+  {
+   "src": "assets/gallery/minoan/minoan-10.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Carnelian Amygdaloid",
+   "medium": "Engraved Gem Seal",
+   "caption": "Minoan, ca. 1650–1500 BCE. Carnelian.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Carnelian Amygdaloid. Minoan, ca. 1650–1500 BCE. Carnelian.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Bequest of Richard B. Seager, 1926; 26.31.210)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/252161"
+  },
+  {
+   "src": "assets/gallery/minoan/minoan-11.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Bronze double-ax",
+   "medium": "Bronze Double Axe",
+   "caption": "Minoan, ca. 1700–1450 BCE. Bronze.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Bronze double-ax. Minoan, ca. 1700–1450 BCE. Bronze.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Fletcher Fund, 1940; 40.11.4)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/253596"
   }
  ]
 };

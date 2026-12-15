@@ -91,3 +91,10 @@ html.gal-lock, html.gal-lock body { overflow: hidden; }
 .gal-lb-missing[hidden] { display: none; }
 
 .gal-lb:focus { outline: none; }   /* focus parks on the dialog after a click on the picture; the buttons keep their own focus ring */
+
+/* v0.6.1: open-access museum photographs carry a credit line (hidden in the enhanced grid, shown in the lightbox) */
+.gal-credit { display: block; font-size: .8rem; color: var(--muted, var(--color-slate)); margin-top: .25rem; }
+.gal-credit a, .gal-lb-credit a { color: var(--gal-accent); text-decoration: underline; min-height: 24px; display: inline-block; }
+.is-enhanced .gal-fig .gal-credit { display: none; }
+.gal-lb-credit { font-size: .8rem; opacity: .9; margin: .35rem 0 0; }
+.gal-lb-credit[hidden] { display: none; }

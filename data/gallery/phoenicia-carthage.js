@@ -90,6 +90,51 @@ window.CIV_GALLERY["phoenicia-carthage"] = {
    "kind": "art",
    "note": "Artist's reconstruction. Ivories and glass vessels are well known from the Phoenician world; the instruments, which rarely survive, are reconstructed from images and descriptions.",
    "alt": "Ivory, Glass and the Aulos. Carved ivory plaques with sphinxes and lotus, blue and yellow core-formed glass vials, a lyre and tambourine on a cedar table, and a musician playing a double-reed aulos."
+  },
+  {
+   "src": "assets/gallery/phoenicia-carthage/phoenicia-carthage-09.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Decorative Plaque: Cow Nursing Its Calf",
+   "medium": "Ivory Carving",
+   "caption": "Phoenicia, Iraq, Nimrud, 900–800 BCE. Ivory.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them. Phoenician-style ivory excavated at Nimrud, the Assyrian capital, where carved ivories were collected as tribute and booty.",
+   "alt": "Decorative Plaque: Cow Nursing Its Calf. Phoenicia, Iraq, Nimrud, 900–800 BCE. Ivory.",
+   "photo": true,
+   "credit": "The Cleveland Museum of Art (Purchase from the J. H. Wade Fund; 1968.48)",
+   "license": "CC0 1.0 public domain (Cleveland Museum of Art Open Access)",
+   "sourceUrl": "https://clevelandart.org/art/1968.48"
+  },
+  {
+   "src": "assets/gallery/phoenicia-carthage/phoenicia-carthage-11.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Gold pendant",
+   "medium": "Goldwork and Jewelry",
+   "caption": "Cypro-Phoenician, 7th–6th century BCE. Gold.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them. Catalogued as Cypro-Phoenician, from Cyprus, where Phoenician cities such as Kition stood.",
+   "alt": "Gold pendant. Cypro-Phoenician, 7th–6th century BCE. Gold.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (The Cesnola Collection, Purchased by subscription, 1874–76; 74.51.3179)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/242612"
+  },
+  {
+   "src": "assets/gallery/phoenicia-carthage/phoenicia-carthage-13.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Marble anthropoid sarcophagus",
+   "medium": "Stone Sarcophagus",
+   "caption": "Graeco-Phoenician, last quarter of the 5th century BCE. Parian marble.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them. Catalogued as Graeco-Phoenician: a Phoenician burial custom carved in Greek style.",
+   "alt": "Marble anthropoid sarcophagus. Graeco-Phoenician, last quarter of the 5th century BCE. Parian marble.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (The Cesnola Collection, Purchased by subscription, 1874–76; 74.51.2452)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/242005"
   }
  ]
 };

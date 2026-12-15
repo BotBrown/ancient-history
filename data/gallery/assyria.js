@@ -90,6 +90,66 @@ window.CIV_GALLERY["assyria"] = {
    "kind": "life",
    "note": "Artist's reconstruction: Ivory plaques from Nimrud and harps shown on Assyrian reliefs are attested; this combination, the inlay colours and the harp's stringing are reconstructed.",
    "alt": "Ivory and the Arched Harp. Carved ivory furniture plaques of winged beasts, inlaid with gold and blue glass, sit beside an arched horizontal harp on a cedar table."
+  },
+  {
+   "src": "assets/gallery/assyria/assyria-09.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Saluting Protective Spirit",
+   "medium": "Palace Relief",
+   "caption": "Neo-Assyrian (911–609 BCE), Iraq, Nimrud, Northwest Palace, reign of Ashurnasirpal II (883–859 BCE), 883–859 BCE. Gypsum.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Saluting Protective Spirit. Neo-Assyrian (911–609 BCE), Iraq, Nimrud, Northwest Palace, reign of Ashurnasirpal II (883–859 BCE), 883–859 BCE. Gypsum.",
+   "photo": true,
+   "credit": "The Cleveland Museum of Art (Purchase from the J. H. Wade Fund; 1943.246)",
+   "license": "CC0 1.0 public domain (Cleveland Museum of Art Open Access)",
+   "sourceUrl": "https://clevelandart.org/art/1943.246"
+  },
+  {
+   "src": "assets/gallery/assyria/assyria-10.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Incised furniture plaque with a kneeling bull",
+   "medium": "Ivory Carving",
+   "caption": "Assyrian, ca. 9th–8th century BCE. Ivory.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Incised furniture plaque with a kneeling bull. Assyrian, ca. 9th–8th century BCE. Ivory.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Rogers Fund, 1959; 59.107.21)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/324941"
+  },
+  {
+   "src": "assets/gallery/assyria/assyria-11.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Apkallu figure: bird-headed, winged figure carrying a bucket",
+   "medium": "Clay Figurine",
+   "caption": "Assyrian, ca. 9th–8th century BCE. Ceramic.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Apkallu figure: bird-headed, winged figure carrying a bucket. Assyrian, ca. 9th–8th century BCE. Ceramic.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Rogers Fund, 1954; 54.117.26)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/324339"
+  },
+  {
+   "src": "assets/gallery/assyria/assyria-12.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Head of a beardless royal attendant, possibly a eunuch",
+   "medium": "Stone Relief Sculpture",
+   "caption": "Assyrian, ca. 721–705 BCE. Gypsum alabaster.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Head of a beardless royal attendant, possibly a eunuch. Assyrian, ca. 721–705 BCE. Gypsum alabaster.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Gift of John D. Rockefeller Jr., 1933; 33.16.2)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/322896"
   }
  ]
 };

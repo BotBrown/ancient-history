@@ -90,6 +90,66 @@ window.CIV_GALLERY["sumer"] = {
    "kind": "art",
    "note": "Artist's reconstruction. The statues follow the Tell Asmar hoard (c. 2900-2350 BCE), but the temple arrangement, paint and lighting are imagined, and the sculptor at work is invented.",
    "alt": "Votive Statues of Eshnunna. Rows of gypsum worshippers with clasped hands and huge shell-and-lapis eyes stand on a temple bench, standing in perpetual prayer for those who dedicated them."
+  },
+  {
+   "src": "assets/gallery/sumer/sumer-09.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Cuneiform tablet: administrative account with entries concerning malt and barley groats",
+   "medium": "Cuneiform Tablet",
+   "caption": "Sumerian, Jemdet Nasr, ca. 3100–2900 BCE. Clay.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Cuneiform tablet: administrative account with entries concerning malt and barley groats. Sumerian, Jemdet Nasr, ca. 3100–2900 BCE. Clay.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Purchase, Raymond and Beverly Sackler Gift, 1988; 1988.433.3)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/327385"
+  },
+  {
+   "src": "assets/gallery/sumer/sumer-10.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Headdress",
+   "medium": "Goldwork and Jewelry",
+   "caption": "Sumerian, Early Dynastic IIIa, ca. 2600–2500 BCE. Gold, lapis lazuli, carnelian.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Headdress. Sumerian, Early Dynastic IIIa, ca. 2600–2500 BCE. Gold, lapis lazuli, carnelian.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Dodge Fund, 1933; 33.35.3)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/322903"
+  },
+  {
+   "src": "assets/gallery/sumer/sumer-11.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Statue of Gudea, named “Gudea, the man who built the temple, may his life be long”",
+   "medium": "Stone Sculpture",
+   "caption": "Neo-Sumerian, ca. 2090 BCE. Diorite.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Statue of Gudea, named “Gudea, the man who built the temple, may his life be long”. Neo-Sumerian, ca. 2090 BCE. Diorite.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Harris Brisbane Dick Fund, 1959; 59.2)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/329072"
+  },
+  {
+   "src": "assets/gallery/sumer/sumer-12.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "\"Foundation Nail\" of Gudea",
+   "medium": "Foundation Figure",
+   "caption": "Mesopotamia, Neo-Sumerian, Iraq, probably Lagash, c. 2100 BCE. Copper alloy, lost-wax cast.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "\"Foundation Nail\" of Gudea. Mesopotamia, Neo-Sumerian, Iraq, probably Lagash, c. 2100 BCE. Copper alloy, lost-wax cast.",
+   "photo": true,
+   "credit": "The Cleveland Museum of Art (John L. Severance Fund; 1990.31)",
+   "license": "CC0 1.0 public domain (Cleveland Museum of Art Open Access)",
+   "sourceUrl": "https://clevelandart.org/art/1990.31"
   }
  ]
 };

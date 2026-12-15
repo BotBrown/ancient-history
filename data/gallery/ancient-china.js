@@ -90,6 +90,66 @@ window.CIV_GALLERY["ancient-china"] = {
    "kind": "art",
    "note": "Artist's reconstruction. Jade working and forms follow finds from Fu Hao's tomb and earlier Neolithic cultures; the workshop and its tools are inferred and invented.",
    "alt": "The Jade Carvers. Craftsmen grind and polish nephrite with abrasive sand and wooden wheels, shaping bi discs, cong tubes and small jade birds prized for ritual and status."
+  },
+  {
+   "src": "assets/gallery/ancient-china/ancient-china-09.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Ceremonial Dagger-Axe with Animal Masks (Ge)",
+   "medium": "Jade Carving",
+   "caption": "China, Shang dynasty (c. 1600–c. 1046 BCE), c. 1600–1050 BCE. Jade (nephrite).",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Ceremonial Dagger-Axe with Animal Masks (Ge). China, Shang dynasty (c. 1600–c. 1046 BCE), c. 1600–1050 BCE. Jade (nephrite).",
+   "photo": true,
+   "credit": "The Cleveland Museum of Art (Purchase from the J. H. Wade Fund; 1983.2)",
+   "license": "CC0 1.0 public domain (Cleveland Museum of Art Open Access)",
+   "sourceUrl": "https://clevelandart.org/art/1983.2"
+  },
+  {
+   "src": "assets/gallery/ancient-china/ancient-china-10.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Ritual tripod cauldron (Ding)",
+   "medium": "Bronze Ritual Vessel",
+   "caption": "China, Shang dynasty (ca. 1600–1046 BCE), 12th–11th century BCE. Bronze.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Ritual tripod cauldron (Ding). China, Shang dynasty (ca. 1600–1046 BCE), 12th–11th century BCE. Bronze.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Bequest of Addie W. Kahn, 1949; 49.135.10)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/61239"
+  },
+  {
+   "src": "assets/gallery/ancient-china/ancient-china-11.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Upright bell (nao)",
+   "medium": "Bronze Bell",
+   "caption": "China, Shang dynasty (ca. 1600–1046 BCE, 13th century BCE. Bronze.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Upright bell (nao). China, Shang dynasty (ca. 1600–1046 BCE, 13th century BCE. Bronze.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Gift of Mrs. John Marriott, Mrs. John Barry Ryan, Gilbert W. Kahn, Roger Wolfe Kahn (children of Addie W. Kahn), 1949; 49.136.10)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/61245"
+  },
+  {
+   "src": "assets/gallery/ancient-china/ancient-china-12.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Feline Head with Bovine Horns and Elephant Trunk",
+   "medium": "Carved Ornament",
+   "caption": "China, Shang dynasty (c. 1600–c. 1046 BCE), 1300–1000 BCE. Jade.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them. The museum dates it to the Shang dynasty, 1300-1000 BCE.",
+   "alt": "Feline Head with Bovine Horns and Elephant Trunk. China, Shang dynasty (c. 1600–c. 1046 BCE), 1300–1000 BCE. Jade.",
+   "photo": true,
+   "credit": "The Cleveland Museum of Art (Anonymous Gift; 1952.573)",
+   "license": "CC0 1.0 public domain (Cleveland Museum of Art Open Access)",
+   "sourceUrl": "https://clevelandart.org/art/1952.573"
   }
  ]
 };

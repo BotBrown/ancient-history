@@ -90,6 +90,66 @@ window.CIV_GALLERY["maya"] = {
    "kind": "art",
    "note": "Artist's reconstruction. Codex-style polychrome vases and elite painter-scribes are documented in Classic Maya art; the sign bands here are abstract and not readable, and the workshop is imagined.",
    "alt": "Polychrome Vase Painter. In a palace workshop, a painter-scribe decorates an orange and cream cylinder vase with fine brushwork in red and black, seated on a jaguar-skin mat beside pigment shells. Medium: pottery and ceramics."
+  },
+  {
+   "src": "assets/gallery/maya/maya-09.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Whistle with the Maize God emerging from a flower",
+   "medium": "Ceramic Whistle",
+   "caption": "Maya, 600–900 CE. Ceramic, Maya blue and hematite pigments.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Whistle with the Maize God emerging from a flower. Maya, 600–900 CE. Ceramic, Maya blue and hematite pigments.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (The Michael C. Rockefeller Memorial Collection, Bequest of Nelson A. Rockefeller, 1979; 1979.206.728)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/312915"
+  },
+  {
+   "src": "assets/gallery/maya/maya-10.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Pendant",
+   "medium": "Jade Carving",
+   "caption": "Maya, 600–700 CE. Jadeite, pigment.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Pendant. Maya, 600–700 CE. Jadeite, pigment.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Gift of Steven Kossak, The Kronos Collections, 2015; 2015.677)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/701645"
+  },
+  {
+   "src": "assets/gallery/maya/maya-11.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Front Face of a Stela (Free-standing Stone with Relief)",
+   "medium": "Carved Stela",
+   "caption": "Mesoamerica, Guatemala, Department of the Petén, El Perú (also known as Waka'), Maya (250-900), Classic period (200-1000), 692. Limestone.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Front Face of a Stela (Free-standing Stone with Relief). Mesoamerica, Guatemala, Department of the Petén, El Perú (also known as Waka'), Maya (250-900), Classic period (200-1000), 692. Limestone.",
+   "photo": true,
+   "credit": "The Cleveland Museum of Art (Purchase from the J. H. Wade Fund; 1967.29)",
+   "license": "CC0 1.0 public domain (Cleveland Museum of Art Open Access)",
+   "sourceUrl": "https://clevelandart.org/art/1967.29"
+  },
+  {
+   "src": "assets/gallery/maya/maya-12.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Scepter with profile figures",
+   "medium": "Chipped-Stone Sceptre",
+   "caption": "Maya, 600–800 CE. Chert.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Scepter with profile figures. Maya, 600–800 CE. Chert.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (The Michael C. Rockefeller Memorial Collection, Purchase, Nelson A. Rockefeller Gift, 1967; 1978.412.195)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/310644"
   }
  ]
 };

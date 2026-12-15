@@ -90,6 +90,66 @@ window.CIV_GALLERY["egypt"] = {
    "kind": "life",
    "note": "Artist's reconstruction. The instruments appear in tomb paintings and survive in museums; how they sounded together, and the costumes and setting shown here, are conjectural.",
    "alt": "Music for the Gods. Temple musicians play an arched harp, a sistrum, a long-necked lute and double pipes at a festival, wearing lotus collars beneath painted papyrus columns."
+  },
+  {
+   "src": "assets/gallery/egypt/egypt-09.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Head of Ahmose I",
+   "medium": "Royal Sculpture",
+   "caption": "New Kingdom, ca. 1550–1525 BCE. Limestone.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Head of Ahmose I. New Kingdom, ca. 1550–1525 BCE. Limestone.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Gift of Nanette R. Kelekian, in memory of Beatrice and Charles Dikran Kelekian, 2006; 2006.270)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/547950"
+  },
+  {
+   "src": "assets/gallery/egypt/egypt-10.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Paint Box of Vizier Amenemope",
+   "medium": "Scribal Equipment",
+   "caption": "Egypt, New Kingdom (1540–1069 BCE), Dynasty 18, reign of Amenhotep II (1425–1400 BCE), c. 1427–1401 BCE. Boxwood with inscription inlaid in Egyptian blue.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Paint Box of Vizier Amenemope. Egypt, New Kingdom (1540–1069 BCE), Dynasty 18, reign of Amenhotep II (1425–1400 BCE), c. 1427–1401 BCE. Boxwood with inscription inlaid in Egyptian blue.",
+   "photo": true,
+   "credit": "The Cleveland Museum of Art (Gift of the John Huntington Art and Polytechnic Trust; 1914.680)",
+   "license": "CC0 1.0 public domain (Cleveland Museum of Art Open Access)",
+   "sourceUrl": "https://clevelandart.org/art/1914.680"
+  },
+  {
+   "src": "assets/gallery/egypt/egypt-11.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Broad Collar",
+   "medium": "Faience Jewelry",
+   "caption": "New Kingdom, ca. 1479–1425 BCE. Gold, carnelian, obsidian, glass.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Broad Collar. New Kingdom, ca. 1479–1425 BCE. Gold, carnelian, obsidian, glass.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Fletcher Fund, 1926; Purchase, Frederick P. Huntley Bequest, 1958; Joseph Pulitzer Bequest, 1966; 26.8.59a)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/547636"
+  },
+  {
+   "src": "assets/gallery/egypt/egypt-12.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Tablet with Chariot Scene",
+   "medium": "Painted Relief",
+   "caption": "New Kingdom, ca. 1396–1386 BCE. Faience.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Tablet with Chariot Scene. New Kingdom, ca. 1396–1386 BCE. Faience.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Gift of J. Pierpont Morgan, 1917; 17.194.2297)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/548483"
   }
  ]
 };

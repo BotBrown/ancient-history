@@ -90,6 +90,66 @@ window.CIV_GALLERY["caral-chavin"] = {
    "kind": "art",
    "note": "Artist's reconstruction: Bone flutes from Caral and conch pututu from Chavin de Huantar are attested; they are combined here, and their engraved patterns are reconstructed.",
    "alt": "Bone Flutes and Conch Pututu. Engraved bird-bone flutes, reed panpipes and an incised conch-shell trumpet rest on a woven mat."
+  },
+  {
+   "src": "assets/gallery/caral-chavin/caral-chavin-09.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Pectoral",
+   "medium": "Goldwork",
+   "caption": "Chavín, 800–500 BCE. Gold.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Pectoral. Chavín, 800–500 BCE. Gold.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Jan Mitchell and Sons Collection, Gift of Jan Mitchell, 1999; 1999.365)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/318334"
+  },
+  {
+   "src": "assets/gallery/caral-chavin/caral-chavin-10.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Stirrup-spout bottle with mouse",
+   "medium": "Stirrup-Spout Ceramics",
+   "caption": "Cupisnique, 800–550 BCE. Ceramic.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Stirrup-spout bottle with mouse. Cupisnique, 800–550 BCE. Ceramic.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Gift of Louis Slavitz, 1988; 1988.277)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/316175"
+  },
+  {
+   "src": "assets/gallery/caral-chavin/caral-chavin-11.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Textile Fragment",
+   "medium": "Textile",
+   "caption": "Chavin, 4th–3rd century BCE. Cotton, refined iron earth pigments.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Textile Fragment. Chavin, 4th–3rd century BCE. Cotton, refined iron earth pigments.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Bequest of Jane Costello Goldberg, from the Collection of Arnold I. Goldberg, 1986; 1987.394.704)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/315784"
+  },
+  {
+   "src": "assets/gallery/caral-chavin/caral-chavin-12.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Beaker",
+   "medium": "Carved Vessel",
+   "caption": "Cupisnique or Chavín, 1200–500 BCE. Kaolinite, dickite.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Beaker. Cupisnique or Chavín, 1200–500 BCE. Kaolinite, dickite.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Purchase, Anonymous Gift, 1993; 1993.458.4)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/316818"
   }
  ]
 };

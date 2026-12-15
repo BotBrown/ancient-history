@@ -6,7 +6,7 @@
    - Images: cache-first, capped at IMG_MAX entries (oldest dropped).
    - Audio (assets/audio/, about 129 MB) is never precached or cached: it always goes to the network. */
 'use strict';
-var VERSION = 'c5dfed8292b5';
+var VERSION = '62f7fa453714';
 var SHELL = 'ah-shell-' + VERSION;
 var IMAGES = 'ah-images-v1';
 var IMG_MAX = 120;

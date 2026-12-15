@@ -90,6 +90,66 @@ window.CIV_GALLERY["maurya-gupta"] = {
    "kind": "life",
    "note": "Artist's reconstruction. Instruments are reconstructed from coins and sculpture, since no wooden or gut originals survive.",
    "alt": "Vina, Mridangam and Ivory. Musicians play an arched bow-harp, a vina and a barrel mridangam drum near carved ivory combs and boxes on a low table, at evening on a palace terrace."
+  },
+  {
+   "src": "assets/gallery/maurya-gupta/maurya-gupta-09.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Coin of Chandragupta II",
+   "medium": "Gold Coinage",
+   "caption": "India, Chandragupta II, Gupta Period, late 4th-early 5th century, c. 400 CE. Gold.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Coin of Chandragupta II. India, Chandragupta II, Gupta Period, late 4th-early 5th century, c. 400 CE. Gold.",
+   "photo": true,
+   "credit": "The Cleveland Museum of Art (Cornelia Blakemore Warner Fund; 1977.62)",
+   "license": "CC0 1.0 public domain (Cleveland Museum of Art Open Access)",
+   "sourceUrl": "https://clevelandart.org/art/1977.62"
+  },
+  {
+   "src": "assets/gallery/maurya-gupta/maurya-gupta-10.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Head of Buddha",
+   "medium": "Stone Sculpture",
+   "caption": "Northern India, Uttar Pradesh, Mathura, 400s CE. Sandstone.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Head of Buddha. Northern India, Uttar Pradesh, Mathura, 400s CE. Sandstone.",
+   "photo": true,
+   "credit": "The Cleveland Museum of Art (John L. Severance Fund; 1963.504)",
+   "license": "CC0 1.0 public domain (Cleveland Museum of Art Open Access)",
+   "sourceUrl": "https://clevelandart.org/art/1963.504"
+  },
+  {
+   "src": "assets/gallery/maurya-gupta/maurya-gupta-11.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Amorous Couple (Mithuna)",
+   "medium": "Terracotta Relief",
+   "caption": "Northern India, Uttar Pradesh, Ahichchatra, Gupta period (c. 320-550), 400s. Terracotta.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Amorous Couple (Mithuna). Northern India, Uttar Pradesh, Ahichchatra, Gupta period (c. 320-550), 400s. Terracotta.",
+   "photo": true,
+   "credit": "The Cleveland Museum of Art (Purchase from the J. H. Wade Fund; 1971.133)",
+   "license": "CC0 1.0 public domain (Cleveland Museum of Art Open Access)",
+   "sourceUrl": "https://clevelandart.org/art/1971.133"
+  },
+  {
+   "src": "assets/gallery/maurya-gupta/maurya-gupta-12.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Plate with a Scene of Revelry",
+   "medium": "Silver Plate",
+   "caption": "Northwestern India, possibly Tanesara Mahadeva, Gupta period (320-647), 400s CE. Silver with alloy of tin and lead with traces of gilding.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them. Catalogued as Gupta period, northwestern India.",
+   "alt": "Plate with a Scene of Revelry. Northwestern India, possibly Tanesara Mahadeva, Gupta period (320-647), 400s CE. Silver with alloy of tin and lead with traces of gilding.",
+   "photo": true,
+   "credit": "The Cleveland Museum of Art (Purchase from the J. H. Wade Fund; 1972.71)",
+   "license": "CC0 1.0 public domain (Cleveland Museum of Art Open Access)",
+   "sourceUrl": "https://clevelandart.org/art/1972.71"
   }
  ]
 };

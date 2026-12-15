@@ -90,6 +90,66 @@ window.CIV_GALLERY["aztec"] = {
    "kind": "life",
    "note": "Artist's reconstruction. Instruments survive in part; skin, paint and decoration are inferred from codices and early accounts.",
    "alt": "Teponaztli, Huehuetl and Obsidian. A carved wooden teponaztli slit drum, an upright huehuetl drum, clay ocarinas and whistles and an obsidian mirror lie on a mat with flowers."
+  },
+  {
+   "src": "assets/gallery/aztec/aztec-09.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Chalchiuhtlicue",
+   "medium": "Stone Sculpture",
+   "caption": "Mexica (Aztec), 1325–1521 CE. Basalt, pigment.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Chalchiuhtlicue. Mexica (Aztec), 1325–1521 CE. Basalt, pigment.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Museum Purchase, 1900; 00.5.72)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/307651"
+  },
+  {
+   "src": "assets/gallery/aztec/aztec-10.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Necklace with frog-shaped beads",
+   "medium": "Goldwork and Jewelry",
+   "caption": "Mexica (Aztec), 1400–1521 CE. Gold.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Necklace with frog-shaped beads. Mexica (Aztec), 1400–1521 CE. Gold.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Gift of Jan Mitchell and Sons, in memory of Ellin Mitchell, 1998; 1998.39.1-.20)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/317878"
+  },
+  {
+   "src": "assets/gallery/aztec/aztec-11.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Temple Model",
+   "medium": "Ceramic Temple Model",
+   "caption": "Mexica (Aztec), 1400–1521. Ceramic.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Temple Model. Mexica (Aztec), 1400–1521. Ceramic.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Bequest of Arthur M. Bullowa, 1993; 1994.35.46)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/316871"
+  },
+  {
+   "src": "assets/gallery/aztec/aztec-12.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Pectoral Ornament",
+   "medium": "Carved Stone Ornament",
+   "caption": "Mexico, Guerrero, Ichcatiopan, Mixtec or Aztec style, c. 1200–1519. Gold, jadeite.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them. The museum describes the style as Mixtec or Aztec.",
+   "alt": "Pectoral Ornament. Mexico, Guerrero, Ichcatiopan, Mixtec or Aztec style, c. 1200–1519. Gold, jadeite.",
+   "photo": true,
+   "credit": "The Cleveland Museum of Art (Gift of James C. Gruener in memory of his wife, Florence Crowell Gruener; 1983.190)",
+   "license": "CC0 1.0 public domain (Cleveland Museum of Art Open Access)",
+   "sourceUrl": "https://clevelandart.org/art/1983.190"
   }
  ]
 };

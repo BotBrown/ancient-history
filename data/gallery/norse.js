@@ -90,6 +90,51 @@ window.CIV_GALLERY["norse"] = {
    "kind": "art",
    "note": "Artist's reconstruction: Lyres such as the Trossingen find and hnefatafl pieces are real; the horn is a conjectural form and no sound is implied.",
    "alt": "Lyre, Lur Horn and Game Pieces. A six-stringed wooden lyre, a curved horn and carved bone and antler game pieces on a board sit by firelight."
+  },
+  {
+   "src": "assets/gallery/norse/norse-09.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Terminal for an Open Ring Brooch",
+   "medium": "Silver Brooch",
+   "caption": "Viking, ca. 950. Silver, gold, and niello.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Terminal for an Open Ring Brooch. Viking, ca. 950. Silver, gold, and niello.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Purchase, The Kurt Berliner Foundation Gift, 2000; 2000.140)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/472550"
+  },
+  {
+   "src": "assets/gallery/norse/norse-10.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Viking Sword",
+   "medium": "Sword and Weapon",
+   "caption": "European, probably Scandinavia, 10th century. Steel, copper, silver, niello.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them. Catalogued as European, probably Scandinavian.",
+   "alt": "Viking Sword. European, probably Scandinavia, 10th century. Steel, copper, silver, niello.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Rogers Fund, 1955; 55.46.1)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/24832"
+  },
+  {
+   "src": "assets/gallery/norse/norse-11.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Pair of Stirrups",
+   "medium": "Horse Gear",
+   "caption": "Scandinavian, possibly Danish, late 10th–early 11th century. Iron, bronze, gold, silver.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them. Catalogued as Scandinavian, possibly Danish.",
+   "alt": "Pair of Stirrups. Scandinavian, possibly Danish, late 10th–early 11th century. Iron, bronze, gold, silver.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Purchase, The Ruddock Foundation for the Arts Gift, 2017; 2017.241a, b)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/754980"
   }
  ]
 };

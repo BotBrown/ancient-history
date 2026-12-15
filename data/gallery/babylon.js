@@ -90,6 +90,66 @@ window.CIV_GALLERY["babylon"] = {
    "kind": "life",
    "note": "Artist's reconstruction: Bull lyres and inlaid game boards are known from Ur and Mesopotamian burials, earlier than Neo-Babylonian times; the objects are shown here as a reconstructed Babylonian court setting.",
    "alt": "Bull Lyre and Game Board. A gold bull-headed lyre with lapis beard stands beside an inlaid shell-and-lapis game board in a lamplit palace chamber."
+  },
+  {
+   "src": "assets/gallery/babylon/babylon-09.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Cuneiform tablet: Atra-hasis, Babylonian flood myth",
+   "medium": "Cuneiform Tablet",
+   "caption": "Babylonian or Achaemenid, ca. 7th–6th century BCE. Clay.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them. The Met dates this copy of the Atra-hasis flood story to the 7th-6th century BCE and catalogues it as Babylonian or Achaemenid.",
+   "alt": "Cuneiform tablet: Atra-hasis, Babylonian flood myth. Babylonian or Achaemenid, ca. 7th–6th century BCE. Clay.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Purchase, 1886; 86.11.378a)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/321999"
+  },
+  {
+   "src": "assets/gallery/babylon/babylon-10.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Cylinder seal",
+   "medium": "Cylinder Seal",
+   "caption": "Babylonian, ca. 18th–17th century BCE. Hematite.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Cylinder seal. Babylonian, ca. 18th–17th century BCE. Hematite.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Gift of Martin and Sarah Cherkasky, 1987; 1987.96.5)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/327283"
+  },
+  {
+   "src": "assets/gallery/babylon/babylon-11.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Panel with striding lion",
+   "medium": "Glazed Brick Relief",
+   "caption": "Babylonian, ca. 604–562 BCE. Ceramic, glaze.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Panel with striding lion. Babylonian, ca. 604–562 BCE. Ceramic, glaze.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Fletcher Fund, 1931; 31.13.1)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/322585"
+  },
+  {
+   "src": "assets/gallery/babylon/babylon-12.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Molded plaque: couple",
+   "medium": "Moulded Terracotta",
+   "caption": "Isin-Larsa–Old Babylonian, ca. 2000–1700 BCE. Ceramic.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Molded plaque: couple. Isin-Larsa–Old Babylonian, ca. 2000–1700 BCE. Ceramic.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Rogers Fund, 1932; 32.39.1)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/322602"
   }
  ]
 };

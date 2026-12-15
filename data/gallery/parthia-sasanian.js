@@ -90,6 +90,66 @@ window.CIV_GALLERY["parthia-sasanian"] = {
    "kind": "art",
    "note": "Artist's reconstruction: The chang harp, barbat lute and cut glass appear in Sasanian silver and finds; instrument proportions, tuning and the room are reconstructed.",
    "alt": "Harp, Lute and Cut Glass. An arched angular harp and a barbat lute rest on a carpet beside faceted cut-glass bowls in a palace music room at evening."
+  },
+  {
+   "src": "assets/gallery/parthia-sasanian/parthia-sasanian-09.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Plate with king hunting rams",
+   "medium": "Silver Plate",
+   "caption": "Sasanian, ca. mid-5th–mid-6th century CE. Silver, mercury gilding, niello inlay.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Plate with king hunting rams. Sasanian, ca. mid-5th–mid-6th century CE. Silver, mercury gilding, niello inlay.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Fletcher Fund, 1934; 34.33)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/322973"
+  },
+  {
+   "src": "assets/gallery/parthia-sasanian/parthia-sasanian-10.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Drachm of Bahram IV",
+   "medium": "Coinage",
+   "caption": "Sasanian, ca. 388–99 CE. Silver.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Drachm of Bahram IV. Sasanian, ca. 388–99 CE. Silver.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Bequest of Joseph H. Durkee, 1898; 99.35.2965)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/322363"
+  },
+  {
+   "src": "assets/gallery/parthia-sasanian/parthia-sasanian-11.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Textile fragment: walking ram with a neckband and fluttering ribbons",
+   "medium": "Silk Textile",
+   "caption": "Sasanian, ca. 7th century CE. Wool, cotton.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Textile fragment: walking ram with a neckband and fluttering ribbons. Sasanian, ca. 7th century CE. Wool, cotton.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Anonymous Gift, 1977; 1977.232)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/326230"
+  },
+  {
+   "src": "assets/gallery/parthia-sasanian/parthia-sasanian-12.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Stamp seal: standing noble holding a flower",
+   "medium": "Stamp Seal",
+   "caption": "Sasanian, ca. 3rd–early 4th century CE. Sardonyx.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Stamp seal: standing noble holding a flower. Sasanian, ca. 3rd–early 4th century CE. Sardonyx.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Rogers Fund, 1922; 22.139.41)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/322513"
   }
  ]
 };

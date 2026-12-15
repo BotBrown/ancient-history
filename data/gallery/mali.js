@@ -90,6 +90,21 @@ window.CIV_GALLERY["mali"] = {
    "kind": "art",
    "note": "Artist's reconstruction. Ibn Battuta describes court musicians playing a gourd-resonated xylophone at Mali's court in 1352; instrument details, dress and the setting are inferred.",
    "alt": "Griot and Balafon at Court. At a courtyard feast, a musician in white robes strikes a gourd-resonated wooden xylophone with mallets, backed by drummers and a singer, as ceremonial spears stand in the evening glow. Medium: musical instruments."
+  },
+  {
+   "src": "assets/gallery/mali/mali-09.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Male Figure",
+   "medium": "Terracotta Sculpture",
+   "caption": "Africa, West Africa, Mali, probably Djenné-Djenno, Inland Niger Delta culture-style maker, possibly 1300s–1600s. Terracotta.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them. The museum dates it only broadly (possibly 1300s-1600s) and places it probably in the Djenné region of the Inland Niger Delta; it is a regional terracotta, not a product of the Mali court itself.",
+   "alt": "Male Figure. Africa, West Africa, Mali, probably Djenné-Djenno, Inland Niger Delta culture-style maker, possibly 1300s–1600s. Terracotta.",
+   "photo": true,
+   "credit": "The Cleveland Museum of Art (John L. Severance Fund; 1985.199)",
+   "license": "CC0 1.0 public domain (Cleveland Museum of Art Open Access)",
+   "sourceUrl": "https://clevelandart.org/art/1985.199"
   }
  ]
 };

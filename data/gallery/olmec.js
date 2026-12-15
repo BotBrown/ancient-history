@@ -90,6 +90,66 @@ window.CIV_GALLERY["olmec"] = {
    "kind": "art",
    "note": "Artist's reconstruction. Jade ear ornaments, celts and iron-ore mirrors are documented in La Venta offerings and elsewhere; the drilling method follows general Mesoamerican lapidary practice and the workshop is imagined.",
    "alt": "Jade Ear Flares and Mirror. A craftsman in a smoky workshop drills a polished blue-green jade ear flare with sand abrasive and cord, beside a jade celt, beads and a polished iron-ore mirror. Medium: jade lapidary work and jewelry."
+  },
+  {
+   "src": "assets/gallery/olmec/olmec-09.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Celt (votive axe)",
+   "medium": "Jade Carving",
+   "caption": "Olmec, 10th–4th century BCE. Jade.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Celt (votive axe). Olmec, 10th–4th century BCE. Jade.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Gift of Arthur M. Bullowa, 1989; 1989.314.4)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/316288"
+  },
+  {
+   "src": "assets/gallery/olmec/olmec-10.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Duck head vessel",
+   "medium": "Ceramics",
+   "caption": "Olmec, 1200–900 BCE. Ceramic, cinnabar.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Duck head vessel. Olmec, 1200–900 BCE. Ceramic, cinnabar.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Gift of Albert J. Grant and Monique Grant Joint Revocable Trust, 2014; 2014.244.7)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/318464"
+  },
+  {
+   "src": "assets/gallery/olmec/olmec-11.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Kneeling bearded figure",
+   "medium": "Stone Sculpture",
+   "caption": "Olmec, 900–400 BCE. Serpentine, pigment.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Kneeling bearded figure. Olmec, 900–400 BCE. Serpentine, pigment.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Gift of Stephanie Bernheim, in memory of Leonard H. Bernheim Jr., and in celebration of the Museum's 150th Anniversary, 2017; 2017.443)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/749344"
+  },
+  {
+   "src": "assets/gallery/olmec/olmec-12.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Figure seated on a bench",
+   "medium": "Figurine",
+   "caption": "Olmec, 1000–400 BCE. Serpentine.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Figure seated on a bench. Olmec, 1000–400 BCE. Serpentine.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (The Michael C. Rockefeller Memorial Collection, Bequest of Nelson A. Rockefeller, 1979; 1979.206.940)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/313138"
   }
  ]
 };

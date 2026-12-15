@@ -90,6 +90,66 @@ window.CIV_GALLERY["khmer"] = {
    "kind": "art",
    "note": "Artist's reconstruction. Khmer stoneware tunnel kilns and glazed jars are excavated at sites such as Tani and Anlong Thom; vessel shapes follow finds, while the staffing and landscape are imagined.",
    "alt": "Stoneware Kilns near Angkor. In a forest clearing, potters pull glazed brown-green stoneware jars and animal-shaped vessels from a long sloped tunnel kiln as smoke drifts through tropical growth. Medium: pottery and ceramics."
+  },
+  {
+   "src": "assets/gallery/khmer/khmer-09.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Shiva",
+   "medium": "Stone Sculpture",
+   "caption": "Cambodia, Angkor, Baphuon, early 12th century, early 1100s. Gray sandstone.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Shiva. Cambodia, Angkor, Baphuon, early 12th century, early 1100s. Gray sandstone.",
+   "photo": true,
+   "credit": "The Cleveland Museum of Art (Purchase from the J. H. Wade Fund; 1941.25)",
+   "license": "CC0 1.0 public domain (Cleveland Museum of Art Open Access)",
+   "sourceUrl": "https://clevelandart.org/art/1941.25"
+  },
+  {
+   "src": "assets/gallery/khmer/khmer-10.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Naga-Enthroned Buddha",
+   "medium": "Bronze Sculpture",
+   "caption": "Cambodia, Angkor, Angkor Wat Period, 12th century, 1100s. Bronze with traces of gilding.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Naga-Enthroned Buddha. Cambodia, Angkor, Angkor Wat Period, 12th century, 1100s. Bronze with traces of gilding.",
+   "photo": true,
+   "credit": "The Cleveland Museum of Art (John L. Severance Fund; 1963.263)",
+   "license": "CC0 1.0 public domain (Cleveland Museum of Art Open Access)",
+   "sourceUrl": "https://clevelandart.org/art/1963.263"
+  },
+  {
+   "src": "assets/gallery/khmer/khmer-11.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Jar in the Shape of a Fruit",
+   "medium": "Glazed Stoneware",
+   "caption": "Cambodia, Northeast Thai kiln, Khmer Ware, Angkor Wat/Bayon period, 12th century, 1100s. Glazed pottery with brown slip.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them. Made at a Khmer kiln in what is now northeast Thailand.",
+   "alt": "Jar in the Shape of a Fruit. Cambodia, Northeast Thai kiln, Khmer Ware, Angkor Wat/Bayon period, 12th century, 1100s. Glazed pottery with brown slip.",
+   "photo": true,
+   "credit": "The Cleveland Museum of Art (Gift of the Staff of The Cleveland Museum of Art in honor of Dr. and Mrs. Sherman E. Lee; 1983.156)",
+   "license": "CC0 1.0 public domain (Cleveland Museum of Art Open Access)",
+   "sourceUrl": "https://clevelandart.org/art/1983.156"
+  },
+  {
+   "src": "assets/gallery/khmer/khmer-12.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Naga Finial",
+   "medium": "Bronze Architectural Fitting",
+   "caption": "Cambodia, Angkor Wat period, 1100s, 1100s. Bronze.",
+   "kind": "art",
+   "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
+   "alt": "Naga Finial. Cambodia, Angkor Wat period, 1100s, 1100s. Bronze.",
+   "photo": true,
+   "credit": "The Cleveland Museum of Art (Leonard C. Hanna Jr. Fund; 1987.14.2)",
+   "license": "CC0 1.0 public domain (Cleveland Museum of Art Open Access)",
+   "sourceUrl": "https://clevelandart.org/art/1987.14.2"
   }
  ]
 };
