@@ -156,7 +156,7 @@ window.CIV_GALLERY["rome"] = {
    "w": 1600,
    "h": 900,
    "title": "Funerary Portrait of a Woman",
-   "medium": "Panel Portrait",
+   "medium": "Painted Funerary Portrait",
    "caption": "Egypt, Roman Empire, Antonine, c. 138–92 CE. Encaustic on linen.",
    "kind": "art",
    "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them. A painted funerary portrait from Roman Egypt.",

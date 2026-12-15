@@ -141,7 +141,7 @@ window.CIV_GALLERY["aztec"] = {
    "w": 1600,
    "h": 900,
    "title": "Pectoral Ornament",
-   "medium": "Carved Stone Ornament",
+   "medium": "Goldwork and Jadeite",
    "caption": "Mexico, Guerrero, Ichcatiopan, Mixtec or Aztec style, c. 1200–1519. Gold, jadeite.",
    "kind": "art",
    "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them. The museum describes the style as Mixtec or Aztec.",

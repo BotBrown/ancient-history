@@ -141,7 +141,7 @@ window.CIV_GALLERY["ancient-china"] = {
    "w": 1600,
    "h": 900,
    "title": "Feline Head with Bovine Horns and Elephant Trunk",
-   "medium": "Carved Ornament",
+   "medium": "Jade Carving",
    "caption": "China, Shang dynasty (c. 1600–c. 1046 BCE), 1300–1000 BCE. Jade.",
    "kind": "art",
    "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them. The museum dates it to the Shang dynasty, 1300-1000 BCE.",

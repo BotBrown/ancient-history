@@ -126,7 +126,7 @@ window.CIV_GALLERY["parthia-sasanian"] = {
    "w": 1600,
    "h": 900,
    "title": "Textile fragment: walking ram with a neckband and fluttering ribbons",
-   "medium": "Silk Textile",
+   "medium": "Wool and Cotton Textile",
    "caption": "Sasanian, ca. 7th century CE. Wool, cotton.",
    "kind": "art",
    "note": "Museum photograph of a real surviving object, not a reconstruction. Title, date, place and material are given as the museum catalogues them.",
