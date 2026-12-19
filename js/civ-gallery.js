@@ -1,7 +1,7 @@
-/* Civ Gallery (v0.2.4). Data: data/gallery/<slug>.js (window.CIV_GALLERY, built by tools/build_gallery.py from
-   Watershaper's content/gallery/<id>.json). Enhances the static figure list in section#gallery (the no-JS fallback):
-   filter by kind, large-lead-image grid, lightbox (Esc, Left/Right, focus trap, focus returns to the opener, swipe),
-   "Artist's reconstruction" tag whose note shows on hover, focus and tap. Text via textContent only.
+/* Civ Gallery (v0.6.2). Data: data/gallery/<slug>.js (window.CIV_GALLERY, built by tools/build_gallery.py from
+   Watershaper's content/gallery/<id>.json). Enhances the static figure lists in section#gallery (grouped into
+   Museum Art and Inspired Art): filter by kind, large-lead-image grid per section, lightbox (Esc, Left/Right,
+   focus trap, focus returns to the opener, swipe), and info tags. Text via textContent only.
    Classic script, no fetch, no modules: works on file://. No data -> the build wrote no section and this does nothing. */
 (function () {
   'use strict';
@@ -10,8 +10,15 @@
   var sec = document.getElementById('gallery');
   if (!sec) return;
   if (!G || !G.items || !G.items.length) { sec.hidden = true; sec.classList.add('is-failed'); return; }
-  var list = sec.querySelector('.gal-list'), lis = list ? [].slice.call(list.querySelectorAll('.gal-item')) : [];
-  if (!lis.length || lis.length !== G.items.length) { sec.classList.add('is-failed'); return; }   // stale page vs data: keep the plain list
+  var groups = [].slice.call(sec.querySelectorAll('.gal-group'));
+  var firstBlock = groups[0] || sec.querySelector('.gal-list');
+  var lis = [].slice.call(sec.querySelectorAll('.gal-item'));
+  if (!firstBlock || !lis.length || lis.length !== G.items.length) { sec.classList.add('is-failed'); return; }   // stale page vs data: keep the plain list
+  var idxOf = lis.map(function (li, pos) {
+    var raw = li.getAttribute('data-idx');
+    var n = raw != null ? parseInt(raw, 10) : pos;
+    return (!isNaN(n) && n >= 0 && n < G.items.length) ? n : pos;
+  });
   // v0.2.6: the images may be absent (split download: core zip without the gallery part). Probe the first image; if it
   // fails, remove the whole Gallery (panel, button, contents entry) instead of showing broken images.
   var missing = false;
@@ -19,7 +26,7 @@
     missing = true; sec.hidden = true; sec.classList.add('is-missing');
     [].forEach.call(document.querySelectorAll('a[href="#gallery"]'), function (a) { var li = a.closest('li'), x = li && li.closest('nav, .toc, .toc-list') ? li : a; x.hidden = true; x.style.display = 'none'; });
   }
-  var probe = new Image(); probe.onerror = drop; probe.src = '../' + G.items[0].src;
+  var probe = new Image(); probe.onerror = drop; probe.src = '../' + G.items[idxOf[0]].src;
   document.addEventListener('DOMContentLoaded', function () { setTimeout(function () { if (missing) drop(); }, 0); });   // the contents list is built after us
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', enhance); else enhance();   // after civ-detail.js has drawn the panels
   function enhance() {
@@ -33,8 +40,8 @@
     return e;
   }
   var tipN = 0, openTip = null;
-  function tag(parent, note, photo) {  // the tag (a button when there is a note to reveal); v0.6.1: museum photos say so
-    var w = h('span', { 'class': 'gal-tagwrap' }, parent), label = photo ? 'Museum photo' : 'Artist\u2019s reconstruction';
+  function tag(parent, note, photo) {  // the tag (a button when there is a note to reveal)
+    var w = h('span', { 'class': 'gal-tagwrap' }, parent), label = photo ? 'Museum art' : 'Inspired art \u00B7 reconstruction';
     if (!note) { h('span', { 'class': 'gal-tag' + (photo ? ' gal-tag-photo' : '') }, w, label); return w; }
     var id = 'gal-tip-' + (++tipN);
     var b = h('button', { type: 'button', 'class': 'gal-tag' + (photo ? ' gal-tag-photo' : ''), 'aria-expanded': 'false', 'aria-describedby': id }, w, label);
@@ -51,18 +58,18 @@
 
   // ---- grid: wrap each image in an opener button, swap the static tag for the interactive one
   var broken = [];
-  function brk(i) {                                    // one image missing: hide that item; all missing: drop the gallery
-    if (broken[i]) return; broken[i] = true; lis[i].hidden = true; lis[i].classList.add('gal-broken');
+  function brk(pos) {                                    // one image missing: hide that item; all missing: drop the gallery
+    if (broken[pos]) return; broken[pos] = true; lis[pos].hidden = true; lis[pos].classList.add('gal-broken');
     if (lis.every(function (l, j) { return broken[j]; })) drop(); else if (typeof filter === 'function' && cur) filter(cur);
   }
-  lis.forEach(function (li, i) {
-    var it = G.items[i], fig = li.querySelector('.gal-fig'), img = fig && fig.querySelector('img');
+  lis.forEach(function (li, pos) {
+    var it = G.items[idxOf[pos]], fig = li.querySelector('.gal-fig'), img = fig && fig.querySelector('img');
     if (!img) return;
-    img.addEventListener('error', function () { brk(i); });
-    if (img.complete && img.getAttribute('src') && !img.naturalWidth && img.loading !== 'lazy') brk(i);
-    var btn = h('button', { type: 'button', 'class': 'gal-open', 'aria-label': 'Open image: ' + (it.title || it.alt) + ' (' + (i + 1) + ' of ' + G.items.length + ')' });
+    img.addEventListener('error', function () { brk(pos); });
+    if (img.complete && img.getAttribute('src') && !img.naturalWidth && img.loading !== 'lazy') brk(pos);
+    var btn = h('button', { type: 'button', 'class': 'gal-open', 'aria-label': 'Open image: ' + (it.title || it.alt) + ' (' + (pos + 1) + ' of ' + G.items.length + ')' });
     fig.insertBefore(btn, img); btn.appendChild(img);
-    btn.addEventListener('click', function () { open(i, btn); });
+    btn.addEventListener('click', function () { open(pos, btn); });
     var rec = fig.querySelector('.gal-recon');
     if (rec) { rec.textContent = ''; tag(rec, it.note, it.photo); }
   });
@@ -75,7 +82,7 @@
   var cur = 'all', status;
   if (kinds.length > 2) {
     var bar = h('div', { 'class': 'gal-filters', role: 'group', 'aria-label': 'Filter the gallery' });
-    list.parentNode.insertBefore(bar, list);
+    firstBlock.parentNode.insertBefore(bar, firstBlock);
     kinds.forEach(function (k) {
       var b = h('button', { type: 'button', 'class': 'gal-filter', 'aria-pressed': k === 'all' ? 'true' : 'false', 'data-kind': k }, bar, LABEL[k]);
       h('span', { 'class': 'gal-count', 'aria-hidden': 'true' }, b, String(counts[k]));
@@ -83,14 +90,27 @@
       b.addEventListener('click', function () { filter(k); });
     });
     status = h('p', { 'class': 'gal-status', role: 'status', 'aria-live': 'polite' }, null);
-    list.parentNode.insertBefore(status, list);
+    firstBlock.parentNode.insertBefore(status, firstBlock);
   }
-  function visible() { return lis.map(function (li, i) { return i; }).filter(function (i) { return !lis[i].hidden; }); }
+  function visible() { return lis.map(function (li, pos) { return pos; }).filter(function (pos) { return !lis[pos].hidden; }); }
   function filter(k) {
     cur = k;
     [].forEach.call(sec.querySelectorAll('.gal-filter'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-kind') === k ? 'true' : 'false'); });
-    lis.forEach(function (li, i) { li.hidden = !!broken[i] || !(k === 'all' || G.items[i].kind === k); li.classList.remove('is-lead'); });
-    var v = visible(); if (v.length) lis[v[0]].classList.add('is-lead');
+    lis.forEach(function (li, pos) {
+      var it = G.items[idxOf[pos]];
+      li.hidden = !!broken[pos] || !(k === 'all' || it.kind === k);
+      li.classList.remove('is-lead');
+    });
+    if (groups.length) {
+      groups.forEach(function (grp) {
+        var gvis = [].filter.call(grp.querySelectorAll('.gal-item'), function (li) { return !li.hidden; });
+        grp.hidden = !gvis.length;
+        if (gvis.length) gvis[0].classList.add('is-lead');
+      });
+    } else {
+      var v0 = visible(); if (v0.length) lis[v0[0]].classList.add('is-lead');
+    }
+    var v = visible();
     if (status) status.textContent = 'Showing ' + v.length + ' of ' + G.items.length + ' images' + (k === 'all' ? '' : ': ' + LABEL[k]);
   }
   filter('all'); if (status) status.textContent = '';
@@ -98,7 +118,7 @@
   // ---- lightbox (built once, on first open)
   var lbCredit, lb, lbImg, lbMed, lbTitle, lbCap, lbNote, lbCount, lbClose, idx = 0, seq = [], opener = null, outside = [];
   function build() {
-    lb = h('div', { 'class': 'gal-lb', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'gal-lb-title', tabindex: '-1', hidden: '' }, document.body);   // tabindex -1: a click on the picture/caption focuses the dialog itself, so Esc and the arrow keys keep working
+    lb = h('div', { 'class': 'gal-lb', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'gal-lb-title', tabindex: '-1', hidden: '' }, document.body);
     var bar = h('div', { 'class': 'gal-lb-bar' }, lb);
     lbCount = h('span', { 'class': 'gal-lb-count', 'aria-live': 'polite' }, bar);
     lbClose = h('button', { type: 'button', 'class': 'gal-lb-btn gal-lb-close', 'aria-label': 'Close gallery (Esc)' }, bar, '\u2715');
@@ -136,7 +156,7 @@
     stage.addEventListener('pointercancel', function () { x0 = null; });
   }
   function show() {
-    var i = seq[idx], it = G.items[i];
+    var pos = seq[idx], it = G.items[idxOf[pos]];
     lbImg.src = '../' + it.src; lbImg.width = it.w; lbImg.height = it.h; lbImg.alt = it.alt;
     lbMed.textContent = it.medium || ''; lbMed.hidden = !it.medium; lbTitle.textContent = it.title || it.caption; lbCap.textContent = it.title ? it.caption : ''; lbCap.hidden = !lbCap.textContent;
     lbNote.textContent = ''; tag(lbNote, '', it.photo);
@@ -146,13 +166,14 @@
       lbCredit.appendChild(document.createTextNode('Photo: ' + (it.credit || '') + '. Licence: ' + (it.license || '') + '. '));
       if (/^https:\/\//.test(it.sourceUrl || '')) h('a', { href: it.sourceUrl, rel: 'noopener noreferrer' }, lbCredit, 'Museum record');
     }
-    lbCount.textContent = (idx + 1) + ' / ' + seq.length + (it.kind ? ' \u00B7 ' + LABEL[it.kind] : '');
-    var pre = new Image(); pre.src = '../' + G.items[seq[(idx + 1) % seq.length]].src;   // warm the next one
+    lbCount.textContent = (idx + 1) + ' / ' + seq.length + (it.photo ? ' \u00B7 Museum Art' : ' \u00B7 Inspired Art') + (it.kind ? ' \u00B7 ' + LABEL[it.kind] : '');
+    var nextPos = seq[(idx + 1) % seq.length];
+    var pre = new Image(); pre.src = '../' + G.items[idxOf[nextPos]].src;   // warm the next one
   }
   function step(d) { if (seq.length > 1) { idx = (idx + d + seq.length) % seq.length; show(); } }
-  function open(i, from) {
+  function open(pos, from) {
     if (!lb) build();
-    seq = visible(); idx = Math.max(0, seq.indexOf(i)); opener = from;
+    seq = visible(); idx = Math.max(0, seq.indexOf(pos)); opener = from;
     show(); lb.hidden = false; document.documentElement.classList.add('gal-lock');
     outside = [].filter.call(document.body.children, function (el) { return el !== lb && !el.hasAttribute('inert'); });
     outside.forEach(function (el) { el.setAttribute('inert', ''); el.setAttribute('aria-hidden', 'true'); });

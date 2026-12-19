@@ -98,3 +98,10 @@ html.gal-lock, html.gal-lock body { overflow: hidden; }
 .is-enhanced .gal-fig .gal-credit { display: none; }
 .gal-lb-credit { font-size: .8rem; opacity: .9; margin: .35rem 0 0; }
 .gal-lb-credit[hidden] { display: none; }
+
+/* v0.6.2: Museum Art and Inspired Art gallery subsections */
+.gal-group[hidden] { display: none; }
+.gal-group + .gal-group { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--gal-line); }
+.gal-subhead { margin: 0 0 .25rem; font-size: 1.15rem; color: var(--gal-pale); }
+.gal-subcount { font-family: var(--font-data, monospace); font-size: .8rem; font-weight: 400; color: var(--gal-accent); margin-left: .25rem; }
+.gal-subhint { margin: 0 0 .75rem; }
