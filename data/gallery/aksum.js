@@ -90,6 +90,36 @@ window.CIV_GALLERY["aksum"] = {
    "kind": "art",
    "note": "Artist's reconstruction. Aksumite gold, silver and bronze coins, cross pendants and jewelry survive in finds; the cross form, forge and workshop layout are inferred and the exact dating of such pieces varies.",
    "alt": "Gold and Bronze Crosses. In a stone workshop with timber beams, a goldsmith hammers a filigreed processional cross by forge-light, with bronze and gold pendants, rings and coin dies on the bench. Medium: metalwork and jewelry."
+  },
+  {
+   "src": "assets/gallery/aksum/aksum-09.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Aksumite Coin with an Unnamed King",
+   "medium": "Coinage",
+   "caption": "Fourth century CE. Silver with traces of gilt, from Aksum, Ethiopia.",
+   "kind": "art",
+   "note": "Photograph of a surviving object, not a reconstruction.",
+   "alt": "Aksumite Coin with an Unnamed King. Fourth century CE. Silver with traces of gilt, from Aksum, Ethiopia.",
+   "photo": true,
+   "credit": "Walters Art Museum, Baltimore (Gift of Joseph and Margaret Knopfelmacher, 1996; 59.793)",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ethiopian_-_Coin_Depicting_an_Anonymous_King_-_Walters_59793_-_Obverse.jpg"
+  },
+  {
+   "src": "assets/gallery/aksum/aksum-10.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Gold Coin of King Aphilas",
+   "medium": "Coinage",
+   "caption": "Both sides of an Aksumite gold coin depicting King Aphilas.",
+   "kind": "art",
+   "note": "Photograph of a surviving object, not a reconstruction.",
+   "alt": "Gold Coin of King Aphilas. Both sides of an Aksumite gold coin depicting King Aphilas.",
+   "photo": true,
+   "credit": "British Museum, via Wikimedia Commons",
+   "license": "CC0 1.0 public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Axumite_coinage.jpg"
   }
  ]
 };

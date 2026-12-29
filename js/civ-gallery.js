@@ -164,7 +164,7 @@
     lbCredit.textContent = ''; lbCredit.hidden = !it.photo;
     if (it.photo) {
       lbCredit.appendChild(document.createTextNode('Photo: ' + (it.credit || '') + '. Licence: ' + (it.license || '') + '. '));
-      if (/^https:\/\//.test(it.sourceUrl || '')) h('a', { href: it.sourceUrl, rel: 'noopener noreferrer' }, lbCredit, 'Museum record');
+      if (/^https:\/\//.test(it.sourceUrl || '')) h('a', { href: it.sourceUrl, rel: 'noopener noreferrer' }, lbCredit, it.sourceUrl.indexOf('https://commons.wikimedia.org/') === 0 ? 'Image source' : 'Museum record');
     }
     lbCount.textContent = (idx + 1) + ' / ' + seq.length + (it.photo ? ' \u00B7 Museum Art' : ' \u00B7 Inspired Art') + (it.kind ? ' \u00B7 ' + LABEL[it.kind] : '');
     var nextPos = seq[(idx + 1) % seq.length];

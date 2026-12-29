@@ -90,6 +90,51 @@ window.CIV_GALLERY["cahokia"] = {
    "kind": "life",
    "note": "Artist's reconstruction: Rattles, drums, whistles and chunkey stones are all known from Mississippian contexts; this arrangement and the instrument forms are reconstructed.",
    "alt": "Rattles, Water Drum, Whistles and Chunkey Stones. Carved wooden rattles, a water drum with a shell gorget, bone whistles and chunkey stones lie on a plaza ground before a mound."
+  },
+  {
+   "src": "assets/gallery/cahokia/cahokia-09.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Chunkey Player Figurine",
+   "medium": "Stone Sculpture",
+   "caption": "Missouri flint clay statuette of a player holding the stone used in the game of chunkey.",
+   "kind": "art",
+   "note": "Photograph of a surviving object, not a reconstruction. It is believed to have been made at or near Cahokia and was found in Muskogee County, Oklahoma.",
+   "alt": "Chunkey Player Figurine. Missouri flint clay statuette of a player holding the stone used in the game of chunkey.",
+   "photo": true,
+   "credit": "TimVickers, St. Louis Science Center (Henry Whelpley Collection)",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Chunkey_player_figurine.jpg"
+  },
+  {
+   "src": "assets/gallery/cahokia/cahokia-10.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Keller Figurine",
+   "medium": "Stone Sculpture",
+   "caption": "Mississippian figurine from the Cahokia Mounds site.",
+   "kind": "art",
+   "note": "Photograph of a surviving object, not a reconstruction.",
+   "alt": "Keller Figurine. Mississippian figurine from the Cahokia Mounds site.",
+   "photo": true,
+   "credit": "TimVickers, via Wikimedia Commons",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Keller_figurine.jpg"
+  },
+  {
+   "src": "assets/gallery/cahokia/cahokia-11.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Birger Figurine",
+   "medium": "Stone Sculpture",
+   "caption": "Mississippian stone figurine discovered at the BBB Motor Site.",
+   "kind": "art",
+   "note": "Photograph of a surviving object, not a reconstruction.",
+   "alt": "Birger Figurine. Mississippian stone figurine discovered at the BBB Motor Site.",
+   "photo": true,
+   "credit": "TimVickers, via Wikimedia Commons",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Birger_figurine_(1).jpg"
   }
  ]
 };

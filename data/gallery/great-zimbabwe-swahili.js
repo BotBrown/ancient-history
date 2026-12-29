@@ -90,6 +90,36 @@ window.CIV_GALLERY["great-zimbabwe-swahili"] = {
    "kind": "art",
    "note": "Artist's reconstruction: The mbira and ngoma are old Shona instruments and the siwa is a Swahili ceremonial horn; their medieval forms are partly inferred, and no tune is implied.",
    "alt": "Mbira, Ngoma and Siwa. A gourd-resonated mbira, carved ngoma drums and a side-blown ivory siwa horn lie on a mat at dusk."
+  },
+  {
+   "src": "assets/gallery/great-zimbabwe-swahili/great-zimbabwe-swahili-09.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Pottery Fragments from Kilwa",
+   "medium": "Pottery and Ceramics",
+   "caption": "Fragments of pottery from Kilwa Kisiwani, Tanzania, about 1000 to 1500 CE.",
+   "kind": "art",
+   "note": "Photograph of a surviving object, not a reconstruction.",
+   "alt": "Pottery Fragments from Kilwa. Fragments of pottery from Kilwa Kisiwani, Tanzania, about 1000 to 1500 CE.",
+   "photo": true,
+   "credit": "Andrew West (BabelStone), British Museum",
+   "license": "CC0 1.0 public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:British_Museum_Kilwa_pot_sherds.jpg"
+  },
+  {
+   "src": "assets/gallery/great-zimbabwe-swahili/great-zimbabwe-swahili-10.jpg",
+   "w": 1600,
+   "h": 900,
+   "title": "Soapstone Birds of Great Zimbabwe",
+   "medium": "Stone Sculpture",
+   "caption": "Three carved soapstone birds set on pedestals, illustrated in 1892.",
+   "kind": "art",
+   "note": "Historical photograph published in 1892, showing surviving carvings from Great Zimbabwe, not a reconstruction.",
+   "alt": "Soapstone Birds of Great Zimbabwe. Three carved soapstone birds set on pedestals, illustrated in 1892.",
+   "photo": true,
+   "credit": "James Theodore Bent, The Ruined Cities of Mashonaland (1892)",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Soapstone_birds_on_pedestals.jpg"
   }
  ]
 };
