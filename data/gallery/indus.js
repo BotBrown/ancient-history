@@ -120,6 +120,51 @@ window.CIV_GALLERY["indus"] = {
    "credit": "The Metropolitan Museum of Art, New York (Rogers Fund and Purchase, Joseph Pulitzer Bequest, by exchange, 1957; 57.99.2)",
    "license": "CC0 1.0 public domain (The Met Open Access)",
    "sourceUrl": "https://www.metmuseum.org/art/collection/search/324704"
+  },
+  {
+   "src": "assets/gallery/indus/indus-12.jpg",
+   "w": 1200,
+   "h": 1199,
+   "title": "Unicorn Stamp Seal and Impression",
+   "medium": "Stone Seals and Script",
+   "caption": "Burnt steatite stamp seal from the Mature Harappan period, around 2600 to 1900 BCE, shown beside a modern impression.",
+   "kind": "art",
+   "note": "Photograph of a surviving object and a modern impression of it. The museum identifies the design as a unicorn and a possible incense burner.",
+   "alt": "Unicorn Stamp Seal and Impression. Burnt steatite stamp seal from the Mature Harappan period, around 2600 to 1900 BCE, shown beside a modern impression.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Dodge Fund, 1949; 49.40.1)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/324062"
+  },
+  {
+   "src": "assets/gallery/indus/indus-13.jpg",
+   "w": 1200,
+   "h": 961,
+   "title": "Reclining Mouflon",
+   "medium": "Marble Sculpture",
+   "caption": "Marble figure of a reclining mouflon, a type of wild sheep, from the Mature Harappan period, around 2600 to 1900 BCE.",
+   "kind": "art",
+   "note": "Photograph of a surviving object, not a reconstruction.",
+   "alt": "Reclining Mouflon. Marble figure of a reclining mouflon, a type of wild sheep, from the Mature Harappan period, around 2600 to 1900 BCE.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York (Purchase, Anonymous Gift and Rogers Fund, 1978; 1978.58)",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://www.metmuseum.org/art/collection/search/326374"
+  },
+  {
+   "src": "assets/gallery/indus/indus-14.jpg",
+   "w": 915,
+   "h": 1200,
+   "title": "Harappan Female Figurine",
+   "medium": "Terracotta Figurines",
+   "caption": "Terracotta female figurine from the Mature Harappan period, 2700 to 2000 BCE, in the National Museum, New Delhi.",
+   "kind": "art",
+   "note": "Photograph of a surviving object, not a reconstruction. The photographer identifies it as part of a series from Mature Harappan sites without specifying which site this figurine came from.",
+   "alt": "Harappan Female Figurine. Terracotta female figurine from the Mature Harappan period, 2700 to 2000 BCE, in the National Museum, New Delhi.",
+   "photo": true,
+   "credit": "Ismoon, National Museum, New Delhi, via Wikimedia Commons",
+   "license": "CC0 1.0 public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Female_figurine_1._Mature_Harappan_period._Indus_civilization.jpg"
   }
  ]
 };

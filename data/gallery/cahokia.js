@@ -135,6 +135,51 @@ window.CIV_GALLERY["cahokia"] = {
    "credit": "TimVickers, via Wikimedia Commons",
    "license": "Public domain",
    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Birger_figurine_(1).jpg"
+  },
+  {
+   "src": "assets/gallery/cahokia/cahokia-12.jpg",
+   "w": 1124,
+   "h": 1200,
+   "title": "Mississippian Dog Bottle",
+   "medium": "Effigy Ceramics",
+   "caption": "Mississippian ceramic bottle in the form of a dog, 11th to 14th century.",
+   "kind": "art",
+   "note": "Photograph of a surviving object, not a reconstruction. It comes from the wider Mississippian culture associated with Cahokia; it is not identified here as an object made at Cahokia itself.",
+   "alt": "Mississippian Dog Bottle. Mississippian ceramic bottle in the form of a dog, 11th to 14th century.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York, via Wikimedia Commons",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dog_Bottle_MET_DP101939.jpg"
+  },
+  {
+   "src": "assets/gallery/cahokia/cahokia-13.jpg",
+   "w": 1200,
+   "h": 961,
+   "title": "Engraved Shell Gorget",
+   "medium": "Shell Carving",
+   "caption": "Mississippian shell gorget with an engraved design, around 1200 to 1400 CE.",
+   "kind": "art",
+   "note": "Photograph of a surviving object, not a reconstruction. It belongs to the wider Mississippian culture; it is not identified here as an object made at Cahokia itself.",
+   "alt": "Engraved Shell Gorget. Mississippian shell gorget with an engraved design, around 1200 to 1400 CE.",
+   "photo": true,
+   "credit": "The Metropolitan Museum of Art, New York, via Wikimedia Commons",
+   "license": "CC0 1.0 public domain (The Met Open Access)",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Gorget_MET_DT258619.jpg"
+  },
+  {
+   "src": "assets/gallery/cahokia/cahokia-14.jpg",
+   "w": 714,
+   "h": 468,
+   "title": "Engraved Copper Plates from Illinois",
+   "medium": "Copper Work",
+   "caption": "Illustration of two pre-Columbian engraved copper plates from different archaeological sites in Illinois.",
+   "kind": "art",
+   "note": "Historical illustration published in Cyrus Thomas's book in 1908, depicting surviving copper objects rather than a reconstruction. The objects are from Illinois, but the description does not identify them as finds from Cahokia itself.",
+   "alt": "Engraved Copper Plates from Illinois. Illustration of two pre-Columbian engraved copper plates from different archaeological sites in Illinois.",
+   "photo": true,
+   "credit": "Cyrus Thomas, Study of North American Archaeology (1908), via Wikimedia Commons",
+   "license": "Public domain",
+   "sourceUrl": "https://commons.wikimedia.org/wiki/File:Coloredcopperplatesillinoismoundbuilders.png"
   }
  ]
 };
